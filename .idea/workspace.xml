@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ChangeListManager">
+    <list default="true" id="47986298-2d83-400f-99e7-91fbf70cb6c0" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/docs/PROTO_ROBO.zargo" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/javadoc/DEFENSA.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/lib/algs4.jar" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/edu/ufp/inf/projlabyrinth/artefacto/TestesArtefactos.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/POO_Project.iml" beforeDir="false" afterPath="$PROJECT_DIR$/POO_Project.iml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/edu/ufp/inf/projlabyrinth/artefacto/Artefacto.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/edu/ufp/inf/projlabyrinth/artefacto/CristalEnergetico.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/edu/ufp/inf/projlabyrinth/artefacto/MaterialRadioativo.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/edu/ufp/inf/projlabyrinth/artefacto/Perigoso.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/edu/ufp/inf/projlabyrinth/artefacto/ReliquiaTecnologica.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/edu/ufp/inf/projlabyrinth/database/BaseDadosGestao.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/edu/ufp/inf/projlabyrinth/database/DBGestaoEntidades.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/edu/ufp/inf/projlabyrinth/database/DBGestaoPesquisas.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/edu/ufp/inf/projlabyrinth/labirinto/EstacaoManutencao.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/edu/ufp/inf/projlabyrinth/labirinto/Sala.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/edu/ufp/inf/projlabyrinth/labirinto/TipoZona.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/edu/ufp/inf/projlabyrinth/registo/RegistoEvento.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/edu/ufp/inf/projlabyrinth/registo/RegistoManutencao.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/edu/ufp/inf/projlabyrinth/registo/RegistoPercurso.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/edu/ufp/inf/projlabyrinth/registo/RegistoRecolha.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/edu/ufp/inf/projlabyrinth/robo/EstadoRobo.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/edu/ufp/inf/projlabyrinth/robo/Robo.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/edu/ufp/inf/projlabyrinth/robo/RoboExplorador.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/edu/ufp/inf/projlabyrinth/robo/RoboTransporte.java" beforeDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;Marcelrobi1&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/Marcelrobi1/RoboLabyrinthPOO.git&quot;,
+    &quot;accountId&quot;: &quot;50fdde46-4d39-41bb-bc16-0dbc2edbc02e&quot;
+  }
+}</component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 7,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3Lxns50ehY2E0T79fp64aq15RAQ" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.TestesArtefactos.executor": "Run",
+    "Downloaded.Files.Path.Enabled": "true",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Repository.Attach.Annotations": "false",
+    "Repository.Attach.JavaDocs": "false",
+    "Repository.Attach.Sources": "false",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "git-widget-placeholder": "main",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/Users/Utilizador/Documents/POO_Project/lib",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Libraries",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.15172414",
+    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true",
+    "settings.editor.selected.configurable": "preferences.pluginManager"
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\Utilizador\Documents\POO_Project\lib" />
+      <recent name="C:\Users\Utilizador\Documents\POO_Project\docs" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\Utilizador\Documents\POO_Project" />
+    </key>
+  </component>
+  <component name="RunManager">
+    <configuration name="TestesArtefactos" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="edu.ufp.inf.projlabyrinth.artefacto.TestesArtefactos" />
+      <module name="POO_Project" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="edu.ufp.inf.projlabyrinth.artefacto.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Application.TestesArtefactos" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-a203e0a19954-intellij.indexing.shared.core-IU-262.10315.125" />
+        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-IU-262.10315.125" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="47986298-2d83-400f-99e7-91fbf70cb6c0" name="Changes" comment="" />
+      <created>1794404789714</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1794404789714</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
+  </component>
+</project>
