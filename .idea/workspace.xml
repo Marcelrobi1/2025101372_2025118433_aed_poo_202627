@@ -2,38 +2,19 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="47986298-2d83-400f-99e7-91fbf70cb6c0" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/docs/PROTO_ROBO.zargo" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/javadoc/DEFENSA.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/lib/algs4.jar" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/edu/ufp/inf/projlabyrinth/artefacto/TestesArtefactos.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/POO_Project.iml" beforeDir="false" afterPath="$PROJECT_DIR$/POO_Project.iml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/edu/ufp/inf/projlabyrinth/artefacto/Artefacto.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/edu/ufp/inf/projlabyrinth/artefacto/CristalEnergetico.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/edu/ufp/inf/projlabyrinth/artefacto/MaterialRadioativo.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/edu/ufp/inf/projlabyrinth/artefacto/Perigoso.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/edu/ufp/inf/projlabyrinth/artefacto/ReliquiaTecnologica.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/edu/ufp/inf/projlabyrinth/database/BaseDadosGestao.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/edu/ufp/inf/projlabyrinth/database/DBGestaoEntidades.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/edu/ufp/inf/projlabyrinth/database/DBGestaoPesquisas.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/edu/ufp/inf/projlabyrinth/labirinto/EstacaoManutencao.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/edu/ufp/inf/projlabyrinth/labirinto/Sala.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/edu/ufp/inf/projlabyrinth/labirinto/TipoZona.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/edu/ufp/inf/projlabyrinth/registo/RegistoEvento.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/edu/ufp/inf/projlabyrinth/registo/RegistoManutencao.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/edu/ufp/inf/projlabyrinth/registo/RegistoPercurso.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/edu/ufp/inf/projlabyrinth/registo/RegistoRecolha.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/edu/ufp/inf/projlabyrinth/robo/EstadoRobo.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/edu/ufp/inf/projlabyrinth/robo/Robo.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/edu/ufp/inf/projlabyrinth/robo/RoboExplorador.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/edu/ufp/inf/projlabyrinth/robo/RoboTransporte.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/edu/ufp/inf/projlabyrinth/labirinto/Sala.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/edu/ufp/inf/projlabyrinth/labirinto/Sala.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/edu/ufp/inf/projlabyrinth/labirinto/TipoZona.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/edu/ufp/inf/projlabyrinth/labirinto/TipoZona.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="CopilotPersistence">
+    <persistenceIdMap>
+      <entry key="_C:/Users/pedro/Desktop/UFP/Projeto_POO" value="3M3QcOo5kzRZIIcPs65Bbi6UN8X" />
+    </persistenceIdMap>
   </component>
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
@@ -53,8 +34,8 @@
 }</component>
   <component name="GithubPullRequestsUISettings">{
   &quot;selectedUrlAndAccountId&quot;: {
-    &quot;url&quot;: &quot;https://github.com/Marcelrobi1/RoboLabyrinthPOO.git&quot;,
-    &quot;accountId&quot;: &quot;50fdde46-4d39-41bb-bc16-0dbc2edbc02e&quot;
+    &quot;url&quot;: &quot;https://github.com/Marcelrobi1/2025101372_2025118433_aed_poo_202627.git&quot;,
+    &quot;accountId&quot;: &quot;76e38cec-0f7f-4fb6-8a91-d78a4295831e&quot;
   }
 }</component>
   <component name="ProjectColorInfo">{
@@ -62,6 +43,23 @@
   &quot;fromUser&quot;: false
 }</component>
   <component name="ProjectId" id="3Lxns50ehY2E0T79fp64aq15RAQ" />
+  <component name="ProjectSessionTemplates">
+    <option name="panelTemplate">
+      <template>
+        <option name="ensembleEnabled" value="true" />
+        <option name="modeId" value="Ask" />
+        <option name="model">
+          <model>
+            <option name="modelType" value="builtin_id" />
+            <option name="modelValue" value="ensemble" />
+          </model>
+        </option>
+        <option name="targetType" value="BACKGROUND" />
+        <option name="worktreeMode" value="WORKSPACE" />
+      </template>
+    </option>
+    <option name="version" value="1" />
+  </component>
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
@@ -78,6 +76,7 @@
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
+    "copilot.chat.legacySessionMetadata.migrated": "true",
     "git-widget-placeholder": "main",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "C:/Users/Utilizador/Documents/POO_Project/lib",

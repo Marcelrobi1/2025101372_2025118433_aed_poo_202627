@@ -1,6 +1,6 @@
 package edu.ufp.inf.projlabyrinth.labirinto;
 
-enum TipoZona {
+public enum TipoZona {
 
   CORREDOR,
 
