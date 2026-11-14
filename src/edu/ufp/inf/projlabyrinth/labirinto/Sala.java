@@ -104,6 +104,13 @@ public class Sala {
     this.robos.remove(r);
   }
 
+  public boolean contemRobo(Robo r) {
+    if (r == null) {
+      return false;
+    }
+    return this.robos.contains(r);
+  }
+
   // Artefactos
   public void adicionarArtefacto(Artefacto a) {
     if (a != null && !this.artefactos.contains(a)) {
