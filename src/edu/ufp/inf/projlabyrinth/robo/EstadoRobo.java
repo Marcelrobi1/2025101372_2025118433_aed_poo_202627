@@ -1,6 +1,6 @@
 package edu.ufp.inf.projlabyrinth.robo;
 
-enum EstadoRobo {
+public enum EstadoRobo {
 
   ATIVO,
 
