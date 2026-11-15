@@ -5,9 +5,14 @@ import edu.ufp.inf.projlabyrinth.artefacto.Artefacto;
 import edu.ufp.inf.projlabyrinth.labirinto.EstacaoManutencao;
 import edu.ufp.inf.projlabyrinth.labirinto.Sala;
 import edu.ufp.inf.projlabyrinth.labirinto.TipoServico;
+import edu.ufp.inf.projlabyrinth.labirinto.TipoZona;
+import edu.ufp.inf.projlabyrinth.registo.RegistoEvento;
+import edu.ufp.inf.projlabyrinth.robo.EstadoRobo;
 import edu.ufp.inf.projlabyrinth.robo.Robo;
 import edu.princeton.cs.algs4.SeparateChainingHashST;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -16,6 +21,7 @@ public class BaseDadosGestao implements DBGestaoPesquisas, DBGestaoEntidades {
   private final SeparateChainingHashST<String, Sala> salas = new SeparateChainingHashST<>();
   private final SeparateChainingHashST<String, EstacaoManutencao> estacoes = new SeparateChainingHashST<>();
   private final SeparateChainingHashST<String, Artefacto> artefactos= new SeparateChainingHashST<>();
+  private final SeparateChainingHashST<String, RegistoEvento> registos = new SeparateChainingHashST<>();
   //PEDRO: acrescenta aqui as tabelas faltantes
 
   //Sala
@@ -47,6 +53,11 @@ public class BaseDadosGestao implements DBGestaoPesquisas, DBGestaoEntidades {
     Sala sala = salas.get(id);
     salas.delete(id);
     return sala;
+  }
+
+  @Override
+  public boolean editarSala(String id, int nivelSeguranca, double indicePerigo) {
+    return false;
   }
 
   /**POR DEFINIR*/
@@ -83,6 +94,12 @@ public class BaseDadosGestao implements DBGestaoPesquisas, DBGestaoEntidades {
     if (estacoes.contains(id)) {return estacoes.get(id);}
     return null;
   }
+
+  @Override
+  public List<EstacaoManutencao> listarEstacao() {
+    return List.of();
+  }
+
   @Override
   public EstacaoManutencao removerEstacao(String id) {
     if (id == null||id.isBlank()) {
@@ -92,6 +109,105 @@ public class BaseDadosGestao implements DBGestaoPesquisas, DBGestaoEntidades {
     EstacaoManutencao estacaoManutencao = estacoes.get(id);
     estacoes.delete(id);
     return estacaoManutencao;
+  }
+
+  @Override
+  public boolean editarEstacao(String id, String nome, String tipoServico) {
+    return false;
+  }
+
+  @Override
+  public List<Robo> pesquisarRobos(String tipo, double bateriaMin, double bateriaMax) {
+    return List.of();
+  }
+
+  @Override
+  public List<Robo> pesquisarRobosPorVersao(LocalDate de, LocalDate ate) {
+    return List.of();
+  }
+
+  @Override
+  public List<Robo> pesquisarRobosPorTexto(String texto) {
+    return List.of();
+  }
+
+  @Override
+  public List<Robo> pesquisarRobosPorModeloEEstado(String modelo, EstadoRobo estado) {
+    return List.of();
+  }
+
+  @Override
+  public List<Artefacto> pesquisarArtefactosPorTipo(String tipo) {
+    return List.of();
+  }
+
+  @Override
+  public List<Artefacto> pesquisarArtefactosPorPeso(double min, double max) {
+    return List.of();
+  }
+
+  @Override
+  public List<Artefacto> pesquisarArtefactosPorValor(double min, double max) {
+    return List.of();
+  }
+
+  @Override
+  public List<Artefacto> pesquisarArtefactosPerigosos(int nivelMin) {
+    return List.of();
+  }
+
+  @Override
+  public List<Artefacto> pesquisarArtefactosPorDescricao(String texto) {
+    return List.of();
+  }
+
+  @Override
+  public List<Sala> pesquisarSalasPorZona(TipoZona zona) {
+    return List.of();
+  }
+
+  @Override
+  public List<Sala> pesquisarSalasPorSeguranca(int min, int max) {
+    return List.of();
+  }
+
+  @Override
+  public List<Sala> pesquisarSalasPorDataDeteccao(LocalDate de, LocalDate ate) {
+    return List.of();
+  }
+
+  @Override
+  public List<Sala> pesquisarSalasPorCodigo(String texto) {
+    return List.of();
+  }
+
+  @Override
+  public List<Sala> pesquisarSalasPorPerigo(double min, double max) {
+    return List.of();
+  }
+
+  @Override
+  public List<RegistoEvento> pesquisarRegistosPorEnergia(double min, double max) {
+    return List.of();
+  }
+
+  @Override
+  public List<RegistoEvento> pesquisarRegistosPorPeriodo(LocalDateTime de, LocalDateTime ate) {
+    if (de == null || ate == null) {
+      throw new IllegalArgumentException("As datas de início e fim não podem ser nulas");
+    }
+    if (de.isAfter(ate)) {
+      throw new IllegalArgumentException("A data inicial não pode ser posterior à data final");
+    }
+    List<RegistoEvento> resultado = new ArrayList<>();
+    for (String id : registos.keys()) {
+      RegistoEvento registo = registos.get(id);
+      LocalDateTime data = registo.getTimestamp();
+      if (data != null && !data.isBefore(de) && !data.isAfter(ate)) {
+        resultado.add(registo);
+      }
+    }
+    return resultado;
   }
 
   boolean editarEstacao(String id, String nome, TipoServico tipoServico){
@@ -211,6 +327,31 @@ public class BaseDadosGestao implements DBGestaoPesquisas, DBGestaoEntidades {
       lista.add(robos.get(id));
     }
     return lista;
+  }
+
+  @Override
+  public boolean inserirArtefacto(Artefacto artefacto) {
+    return false;
+  }
+
+  @Override
+  public Artefacto removerArtefacto(String id) {
+    return null;
+  }
+
+  @Override
+  public boolean editarArtefacto(String id, String descicao, double peso) {
+    return false;
+  }
+
+  @Override
+  public Artefacto obterArtefacto(String id) {
+    return null;
+  }
+
+  @Override
+  public List<Artefacto> listarArtefactos() {
+    return List.of();
   }
 
 }
