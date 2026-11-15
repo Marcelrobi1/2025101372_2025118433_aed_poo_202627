@@ -21,7 +21,7 @@ public interface DBGestaoEntidades {
     //Artefactos
     boolean inserirArtefacto(Artefacto artefacto);
     Artefacto removerArtefacto(String id);
-    boolean editarArtefacto(String id, String nome, String modelo);
+    boolean editarArtefacto(String id, String descicao, double peso );
     Artefacto obterArtefacto(String id);
     List<Artefacto> listarArtefactos();
 
@@ -30,12 +30,15 @@ public interface DBGestaoEntidades {
     Sala removerSala(String id);
     boolean editarSala(String id, int nivelSeguranca, double indicePerigo);
     Sala obterSala(String id);
+
+    boolean editarSala(String id, int nivelSeguranca, Double indicePerigo);
+
     List<Sala> listarSalas();
 
     //Estações
     boolean inserirEstacao(EstacaoManutencao estacaoManutencao);
     EstacaoManutencao removerEstacao(String id);
-    boolean editarEstacao(String id, String nome, String modelo);
+    boolean editarEstacao(String id, String nome, String tipoServico);
     EstacaoManutencao obterEstacao(String id);
     List<EstacaoManutencao> listarEstacao();
 

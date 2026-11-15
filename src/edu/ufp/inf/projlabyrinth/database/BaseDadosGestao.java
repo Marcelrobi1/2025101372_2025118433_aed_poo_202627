@@ -1,7 +1,10 @@
 package edu.ufp.inf.projlabyrinth.database;
 
 
+import edu.ufp.inf.projlabyrinth.artefacto.Artefacto;
+import edu.ufp.inf.projlabyrinth.labirinto.EstacaoManutencao;
 import edu.ufp.inf.projlabyrinth.labirinto.Sala;
+import edu.ufp.inf.projlabyrinth.labirinto.TipoServico;
 import edu.ufp.inf.projlabyrinth.robo.Robo;
 import edu.princeton.cs.algs4.SeparateChainingHashST;
 
@@ -11,7 +14,10 @@ import java.util.List;
 public class BaseDadosGestao implements DBGestaoPesquisas, DBGestaoEntidades {
   private final SeparateChainingHashST<String, Robo> robos = new SeparateChainingHashST<>();
   private final SeparateChainingHashST<String, Sala> salas = new SeparateChainingHashST<>();
+  private final SeparateChainingHashST<String, EstacaoManutencao> estacoes = new SeparateChainingHashST<>();
+  private final SeparateChainingHashST<String, Artefacto> artefactos= new SeparateChainingHashST<>();
   //PEDRO: acrescenta aqui as tabelas faltantes
+
   //Sala
   @Override
   public boolean inserirSala(Sala sala) {
@@ -61,11 +67,73 @@ public class BaseDadosGestao implements DBGestaoPesquisas, DBGestaoEntidades {
     return listaSalas;
   }
 
+  //ESTAÇÕES
+  @Override
+  public boolean inserirEstacao(EstacaoManutencao estacaoManutencao){
+    if (estacaoManutencao == null) throw new IllegalArgumentException("Estação nula");
+    if (estacoes.contains(estacaoManutencao.getId())) {return false;}
+    estacoes.put(estacaoManutencao.getId(), estacaoManutencao);
+    return true;
+  }
+  @Override
+  public EstacaoManutencao obterEstacao(String id) {
+    if (id == null||id.isBlank()) {
+      throw new IllegalArgumentException("Id nulo, Estacao Invalida ");
+    }
+    if (estacoes.contains(id)) {return estacoes.get(id);}
+    return null;
+  }
+  @Override
+  public EstacaoManutencao removerEstacao(String id) {
+    if (id == null||id.isBlank()) {
+      throw new IllegalArgumentException("Id nulo, Estacao Invalida ");
+    }
+    if (!estacoes.contains(id)) {return null;}
+    EstacaoManutencao estacaoManutencao = estacoes.get(id);
+    estacoes.delete(id);
+    return estacaoManutencao;
+  }
+
+  boolean editarEstacao(String id, String nome, TipoServico tipoServico){
+    if (id == null||id.isBlank()) {
+      throw new IllegalArgumentException("Id nulo, Estacao Invalida ");
+    }
+    if (!estacoes.contains(id)) {return false;}
+
+    EstacaoManutencao estacaoManutencao = estacoes.get(id);
+
+    if (tipoServico == null) {
+      if (nome==null || nome.trim().isBlank()) {
+        throw new IllegalArgumentException("Nome nulo, Tipo Invalida ");
+      }
+      estacaoManutencao.setNome(nome);
+      estacoes.put(id, estacaoManutencao);
+      return true;
+    }
+    if (nome==null || nome.trim().isBlank()){
+      estacaoManutencao.setTipoServico(tipoServico);
+      estacoes.put(id, estacaoManutencao);
+      return true;
+    }
+    estacaoManutencao.setNome(nome);
+    estacaoManutencao.setTipoServico(tipoServico);
+    estacoes.put(id, estacaoManutencao);
+    return true;
+  }
+
+  public List<EstacaoManutencao> listarEstacoes() {
+    List<EstacaoManutencao> listaEstacoes = new ArrayList<>();
+    for (String id : estacoes.keys()) {
+      listaEstacoes.add(estacoes.get(id));
+    }
+    return listaEstacoes;
+  }
+
   /**Metodo para inserir robo
    * @param robo não pode ser nulo
    * @return false se o robo ja existe na tabela
    * Adiciona o novo Robo. Key: id , Value: Robo
-   * @return true se o robo for adicionado exitosamente*/
+   * @return true se o robo for adicionado com exito*/
   @Override
   public boolean inserirRobo(Robo robo) {
     if (robo == null) throw new IllegalArgumentException("Robo nulo");
