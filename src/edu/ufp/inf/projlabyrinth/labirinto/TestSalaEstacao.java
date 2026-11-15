@@ -9,7 +9,7 @@ import edu.ufp.inf.projlabyrinth.robo.RoboExplorador;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
-public class TestesSalaEstacao {
+public class TestSalaEstacao {
 
     public static void TestesSalas() {
         System.out.println("\n=== TESTES SALAS ===");
