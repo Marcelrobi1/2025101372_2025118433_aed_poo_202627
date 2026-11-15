@@ -7,8 +7,7 @@ import java.util.Objects;
 
 /**
  * Representa uma estação de manutenção associada a uma sala do labirinto.
- * Guarda a informação sobre os serviços disponibilizados, a capacidade e o
- * custo de recarga.
+ * Guarda o seu identificador, nome, tipo de serviço e sala associada.
  */
 public class EstacaoManutencao {
 
@@ -63,11 +62,27 @@ public class EstacaoManutencao {
   }
 
   /**
+   * Altera o identificador da estação.
+   * @param id novo identificador da estação
+   */
+  public void setId(String id) {
+    this.id = id;
+  }
+
+  /**
    * Obtém o nome da estação.
    * @return nome da estação
    */
   public String getNome() {
     return nome;
+  }
+
+  /**
+   * Altera o nome da estação.
+   * @param nome novo nome da estação
+   */
+  public void setNome(String nome) {
+    this.nome = nome;
   }
 
   /**
@@ -79,11 +94,27 @@ public class EstacaoManutencao {
   }
 
   /**
+   * Altera o tipo de serviço disponibilizado pela estação.
+   * @param tipoServico novo tipo de serviço
+   */
+  public void setTipoServico(String tipoServico) {
+    this.tipoServico = tipoServico;
+  }
+
+  /**
    * Obtém a sala à qual a estação está associada.
    * @return sala associada à estação
    */
   public Sala getSala() {
     return sala;
+  }
+
+  /**
+   * Altera a sala associada à estação.
+   * @param sala nova sala associada
+   */
+  public void setSala(Sala sala) {
+    this.sala = sala;
   }
 
   /**
