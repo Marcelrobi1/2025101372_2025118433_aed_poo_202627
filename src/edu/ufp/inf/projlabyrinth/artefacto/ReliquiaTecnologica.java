@@ -8,8 +8,9 @@ public class ReliquiaTecnologica extends Artefacto {
   private String eraTecnologica;
 
   private int complexidade;
-  
+
   public ReliquiaTecnologica(String id, String descricao, double peso, double valorCientifico, int impactoOperacional, LocalDateTime dataDescoberta, String eraTecnologica, int complexidade) {
+
     super(id, descricao, peso, valorCientifico, impactoOperacional, dataDescoberta);
 
     if (eraTecnologica == null || eraTecnologica.isBlank()) {
@@ -22,16 +23,14 @@ public class ReliquiaTecnologica extends Artefacto {
     this.complexidade = complexidade;
   }
 
-  public double calcularRisco() {
-  return 0.0;
-  };
-  public String descrever() {return "";};
-
   public String getEraTecnologica() {
     return eraTecnologica;
   }
 
   public void setEraTecnologica(String eraTecnologica) {
+    if (eraTecnologica == null || eraTecnologica.isBlank()) {
+      throw new IllegalArgumentException("A era tecnologica não pode ser vazia");
+    }
     this.eraTecnologica = eraTecnologica;
   }
 
@@ -40,6 +39,22 @@ public class ReliquiaTecnologica extends Artefacto {
   }
 
   public void setComplexidade(int complexidade) {
+    if (complexidade <= 0) {
+      throw new IllegalArgumentException("A complexidade não pode ser inferior ou igual a 0");
+    }
     this.complexidade = complexidade;
   }
+
+  @Override
+  public double calcularRisco() {
+    return complexidade * getImpactoOperacional();
+  }
+
+  @Override
+  public String descrever() {
+    return "Relíquia " + getId() + " (" + getDescricao() + ") | Era = " + eraTecnologica +
+            " | Complexidade = " + complexidade + " | Peso = " + getPeso() +
+            " | Risco = " + calcularRisco();
+  }
+
 }
