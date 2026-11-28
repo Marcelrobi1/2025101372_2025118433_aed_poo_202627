@@ -1,29 +1,30 @@
 package edu.ufp.inf.projlabyrinth.entidades;
 
-public class Entidade {
+public abstract class Entidade {
+    private final int id;
+    private String nome;
 
-    int id;
-    String nome;
-
-    public Entidade(int id, String nome) {
-        if (id < 0){
-            throw new IllegalArgumentException("O ID não pode ser negativo");
-        }
-        if (nome == null || nome.trim().isEmpty()) {
-            throw new IllegalArgumentException("O código da sala não pode ser nulo!");
-        }
+    protected Entidade(int id, String nome) {
+        if (id < 0) throw new IllegalArgumentException("O id não pode ser negativo");
+        if (nome == null || nome.isBlank()) throw new IllegalArgumentException("O nome não pode ser vazio");
         this.id = id;
         this.nome = nome;
     }
 
-    public Entidade(int id) {
-        if (id < 0){
-            throw new IllegalArgumentException("O ID não pode ser negativo");
-        }
-        this.id = id;
+    public int getId() { return id; }
+    public String getNome() { return nome; }
+
+    public void setNome(String nome) {
+        this.nome = nome;
     }
 
-    public int getId() {
-        return id;
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        return id == ((Entidade) o).id;
     }
+
+    @Override
+    public int hashCode() { return Integer.hashCode(id); }
 }
