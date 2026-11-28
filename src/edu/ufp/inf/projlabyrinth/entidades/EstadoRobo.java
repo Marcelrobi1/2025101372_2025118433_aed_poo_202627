@@ -1,4 +1,4 @@
-package edu.ufp.inf.projlabyrinth.robo;
+package edu.ufp.inf.projlabyrinth.entidades;
 
 public enum EstadoRobo {
 

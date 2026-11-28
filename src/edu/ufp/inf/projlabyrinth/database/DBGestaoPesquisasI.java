@@ -1,11 +1,11 @@
 package edu.ufp.inf.projlabyrinth.database;
 
-import edu.ufp.inf.projlabyrinth.artefacto.Artefacto;
-import edu.ufp.inf.projlabyrinth.labirinto.Sala;
-import edu.ufp.inf.projlabyrinth.labirinto.TipoZona;
+import edu.ufp.inf.projlabyrinth.entidades.Artefacto;
+import edu.ufp.inf.projlabyrinth.entidades.Sala;
+import edu.ufp.inf.projlabyrinth.entidades.TipoZona;
 import edu.ufp.inf.projlabyrinth.registo.RegistoEvento;
-import edu.ufp.inf.projlabyrinth.robo.EstadoRobo;
-import edu.ufp.inf.projlabyrinth.robo.Robo;
+import edu.ufp.inf.projlabyrinth.entidades.EstadoRobo;
+import edu.ufp.inf.projlabyrinth.entidades.Robo;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -15,7 +15,7 @@ import java.util.List;
  * contem os metodos abstratos para a pesquisa de dados na base de dados
  * */
 
-public interface DBGestaoPesquisas {
+public interface DBGestaoPesquisasI {
     // Robôs
     List<Robo> pesquisarRobos(String tipo, double bateriaMin, double bateriaMax);
     List<Robo> pesquisarRobosPorVersao(LocalDate de, LocalDate ate);

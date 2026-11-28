@@ -1,23 +1,16 @@
-package edu.ufp.inf.projlabyrinth.robo;
+package edu.ufp.inf.projlabyrinth.entidades;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-import edu.ufp.inf.projlabyrinth.artefacto.Artefacto;
-import edu.ufp.inf.projlabyrinth.labirinto.EstacaoManutencao;
-import edu.ufp.inf.projlabyrinth.labirinto.Sala;
 import java.time.LocalDate;
 import java.util.Objects;
-/** Clase Abstrata Robo
- * Define as carateristicas gerais de qualquer tipo de robo: id, nome, modelo, estado, bateria, versao, sala onde esta, lista de artefatos e esta&ccedil;&otilde;es de manuten&ccedil;&atilde;o
- * */
 
-public abstract class Robo {
-
-  private final String id;
-
-  private String nome;
+/**
+ * The type Robo.
+ */
+public abstract class Robo extends Entidade {
 
   private String modelo;
 
@@ -33,15 +26,20 @@ public abstract class Robo {
 
   private final List<EstacaoManutencao> estacoes =new ArrayList<>();
 
-
-  public Robo(String id, String nome, String modelo, double bateria, LocalDate versaoSistema, Sala sala) {
-    if (id == null || id.isEmpty()) {
-      throw new IllegalArgumentException("Id nao pode ser null");
-    }else if (bateria < 0 || bateria > 100) {
-      throw new IllegalArgumentException("Bateria deve ser um valor entre 0 e 100");
+  /**
+   * Construtor da clase Robo
+   *
+   * @param id            identificador do Robo, não pode ser negativo
+   * @param nome          nome do Robo
+   * @param modelo        modelo de Robo
+   * @param versaoSistema Versão de robo
+   * @param sala          asginada ao Robo
+   */
+  public Robo(int id, String nome, String modelo,int bateria, LocalDate versaoSistema, Sala sala) {
+    if (sala.getRobos().stream().anyMatch(r -> r.getId() == id)) {
+      throw new IllegalArgumentException("Id ");
     }
-    this.id = id;
-    this.nome = nome;
+    super(id, nome);
     this.modelo = modelo;
     this.estado = EstadoRobo.ATIVO;
     this.bateria = bateria;
@@ -54,66 +52,115 @@ public abstract class Robo {
     }
   }
 
-  /**GETTERS da clase Robo
-   * Metodos getEstacoes e getArtefatos, devolvem um ArrayList que não pode ser modificado
-   * Metodos para obter os atributos da clase
-   * */
+  /*GETTERS da clase Robo*/
 
 
+  /**
+   * Obter estações.
+   *
+   * @return Lista não modrificavel de estações
+   */
   public List<EstacaoManutencao> getEstacoes() {
     return Collections.unmodifiableList(estacoes);
   }
 
+  /**
+   * Obeter artefactos.
+   *
+   * @return Lista não modificavel de atefactos
+   */
   public List<Artefacto> getArtefactos() {
     return Collections.unmodifiableList(artefactos);
   }
 
+  /**
+   * Obter sala.
+   *
+   * @return sala do Robo
+   */
   public Sala getSala() {
     return sala;
   }
 
+  /**
+   * Obter versao sistema.
+   *
+   * @return a versão de sistema do Robo
+   */
   public LocalDate getVersaoSistema() {
     return versaoSistema;
   }
 
+  /**
+   * Obter bateria.
+   *
+   * @return bateria do robo
+   */
   public double getBateria() {
     return bateria;
   }
 
+  /**
+   * Obter estado.
+   *
+   * @return estado do Robo
+   */
   public EstadoRobo getEstado() {
     return estado;
   }
 
+  /**
+   * Obter modelo.
+   *
+   * @return modelo do Robo
+   */
   public String getModelo() {
     return modelo;
   }
 
+  /**
+   * Obter nome.
+   *
+   * @return nome do Robo
+   */
   public String getNome() {
     return nome;
   }
 
-  public String getId() {
-    return id;
-  }
 
-  /**SETTERS da clase Robo
-   * Verificação no metodo setBateria para garantir que a bateria sempre for um valor entre 0 e 100
-   * metodos para mudar o estado, nome e modelo do robo.
-   * */
+  /*SETTERS da clase Robo*/
 
-
+    /**Atribuir nome
+     * Atibui o nome ao Robo
+   * @param nome nome do robo
+   */
   public void setNome(String nome) {
     this.nome = nome;
   }
 
+  /**
+   * Atribuir modelo.
+   *Atribui o modelo ao Robo
+   * @param modelo modelo do Robo
+   */
   public void setModelo(String modelo) {
     this.modelo = modelo;
   }
 
+  /**
+   * Atribuir estado.
+   * Atribui estado ao Robo
+   * @param estado estado do robo
+   */
   public void setEstado(EstadoRobo estado) {
     this.estado = estado;
   }
 
+  /**
+   * Carregar ou descarregar bateria.
+   *Muda a porcentagem de bateria do robo
+   * @param bateria the bateria
+   */
   public void setBateria(double bateria) {
     if (bateria < 0 || bateria > 100) {
       throw new IllegalArgumentException("Bateria deve ser um valor entre 0 e 100");
@@ -127,7 +174,7 @@ public abstract class Robo {
    *
    * @param destino sala de destino (não pode ser nula)
    * @throws IllegalArgumentException se o destino for nulo
-   * @throws IllegalStateException se o robô não estiver ativo
+   * @throws IllegalStateException    se o robô não estiver ativo
    */
   public void mover(Sala destino) {
     if (destino == null){
@@ -146,7 +193,7 @@ public abstract class Robo {
   /**
    * Adiciona artefatos à lista de artefatos
    *
-   * @param artefacto  (não pode ser nula)
+   * @param artefacto (não pode ser nula)
    * @throws IllegalArgumentException se o artefacto for nulo ou se a lista já contem o artefacto que se pretende adicionar
    */
   public void adicionarArtefacto(Artefacto artefacto) {
@@ -158,8 +205,10 @@ public abstract class Robo {
         throw new IllegalArgumentException("Artefacto ja existe");
     }
   }
-  /**Função para remover artefactos
 
+  /**
+   * Função para remover artefactos
+   *
    * @param artefacto artefacto a remover
    */
   public void removerArtefacto(Artefacto artefacto) {
@@ -179,18 +228,21 @@ public abstract class Robo {
     if (!estacoes.contains(estacao)) {estacoes.add(estacao);}
   }
 
-  /**Função para remover estação
-
+  /**
+   * Função para remover estação
+   *
    * @param estacao estação a remover
    */
   public void  removerEstacao(EstacaoManutencao estacao) {
     estacoes.remove(estacao);
   }
 
-  /**Função abstrata para descrever o Robo
+  /**
+   * Função abstrata para descrever o Robo
    * Permite garantir que cada tipo de robo tenha a sua descrição personalizada
+   *
+   * @return the string
    */
-
   public abstract String descrever();
 
   // EQUALS, HASHCODE, ToSTRING

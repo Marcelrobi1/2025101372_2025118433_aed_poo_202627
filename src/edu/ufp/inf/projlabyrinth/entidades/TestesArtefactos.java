@@ -1,6 +1,4 @@
-package edu.ufp.inf.projlabyrinth.artefacto;
-
-import edu.ufp.inf.projlabyrinth.database.BaseDadosGestao;
+package edu.ufp.inf.projlabyrinth.entidades;
 
 import java.time.LocalDateTime;
 

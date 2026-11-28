@@ -1,7 +1,4 @@
-package edu.ufp.inf.projlabyrinth.robo;
-
-import edu.ufp.inf.projlabyrinth.artefacto.Artefacto;
-import edu.ufp.inf.projlabyrinth.labirinto.Sala;
+package edu.ufp.inf.projlabyrinth.entidades;
 
 import java.time.LocalDate;
 
@@ -12,12 +9,14 @@ public class RoboTransporte extends Robo {
   private double capacidadeCarga;
 
   private double cargaAtual;
+
   /**Construtor da clase Robotransporte com validação da capacidade de carga e carga atual (não pode ser negativa)*/
-  public RoboTransporte(String id, String nome, String modelo, double bateria, LocalDate versaoSistema, Sala sala, double capacidadeCarga, double cargaAtual) {
-    super(id, nome, modelo, bateria, versaoSistema, sala);
+  public RoboTransporte(int id, String nome, String modelo, int bateria, LocalDate versaoSistema, Sala sala, double capacidadeCarga, double cargaAtual) {
     if (capacidadeCarga < 0 || cargaAtual < 0) {
       throw new IllegalArgumentException("A capacidade de carga ou a carga atual não pode ser negativa");
     }
+    super(id, nome, modelo, bateria,versaoSistema, sala);
+
     this.capacidadeCarga = capacidadeCarga;
     this.cargaAtual = cargaAtual;
   }
@@ -68,12 +67,16 @@ public class RoboTransporte extends Robo {
   }
 
   /**Função transportar Devolve true se a carga atual mais o peso não ultrapassar a capacidade de carga, caso contrario devolve false*/
-  public boolean transportar(Artefacto a) {
+  public boolean transportar(Artefacto a, Sala s) {
     if (a == null) throw new IllegalArgumentException("Artefacto nulo");
+    if (s== null) throw new  IllegalArgumentException("Sala nulo");
+    if (getBateria() < 5) throw new IllegalArgumentException("Bateria Insuficiente");
     if (getCargaAtual() + a.getPeso() > capacidadeCarga) {
       return false;
     }
     adicionarArtefacto(a);
+    mover(s);
+    setBateria(getBateria() - 5);
     return true;
   }
 

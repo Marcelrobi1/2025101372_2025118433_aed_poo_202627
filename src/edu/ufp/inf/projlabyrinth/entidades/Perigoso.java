@@ -1,4 +1,4 @@
-package edu.ufp.inf.projlabyrinth.artefacto;
+package edu.ufp.inf.projlabyrinth.entidades;
 
 public interface Perigoso {
 

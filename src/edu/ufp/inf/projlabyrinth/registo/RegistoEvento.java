@@ -64,17 +64,7 @@ public abstract class RegistoEvento {
     return id;
   }
 
-  /**
-   * Altera o identificador deste registo.
-   * @param id novo identificador, que não pode ser nulo nem vazio
-   * @throws IllegalArgumentException se o identificador for nulo ou vazio
-   */
-  public void setId(String id) {
-    if (id == null || id.trim().isEmpty()) {
-      throw new IllegalArgumentException("O ID não pode ser nulo ou vazio!");
-    }
-    this.id = id;
-  }
+
 
   /**
    * Obtém a data e hora em que ocorreu o evento.
@@ -104,17 +94,7 @@ public abstract class RegistoEvento {
     return robotId;
   }
 
-  /**
-   * Altera o identificador do robô associado ao evento.
-   * @param robotId novo identificador, que não pode ser nulo nem vazio
-   * @throws IllegalArgumentException se o identificador for nulo ou vazio
-   */
-  public void setRobotId(String robotId) {
-    if (robotId == null || robotId.trim().isEmpty()) {
-      throw new IllegalArgumentException("O ID do robô não pode ser nulo ou vazio!");
-    }
-    this.robotId = robotId;
-  }
+
 
   /**
    * Obtém o identificador da sala onde ocorreu o evento.
@@ -124,17 +104,6 @@ public abstract class RegistoEvento {
     return salaId;
   }
 
-  /**
-   * Altera o identificador da sala onde ocorreu o evento.
-   * @param salaId novo identificador, que não pode ser nulo nem vazio
-   * @throws IllegalArgumentException se o identificador for nulo ou vazio
-   */
-  public void setSalaId(String salaId) {
-    if (salaId == null || salaId.trim().isEmpty()) {
-      throw new IllegalArgumentException("O ID da sala não pode ser nulo ou vazio!");
-    }
-    this.salaId = salaId;
-  }
 
   /**
    * Compara este registo com outro objeto.

@@ -1,6 +1,4 @@
-package edu.ufp.inf.projlabyrinth.robo;
-
-import edu.ufp.inf.projlabyrinth.labirinto.Sala;
+package edu.ufp.inf.projlabyrinth.entidades;
 
 import java.time.LocalDate;
 /**Clase RoboExplorador
@@ -12,17 +10,19 @@ public class RoboExplorador extends Robo {
   private double alcanceSensores;
 
   private double velocidade;
+
   /**Construtor da clase RoboExplorador
    * con validação do alcance e velocidad
    * */
-  public RoboExplorador(String id, String nome, String modelo, double bateria, LocalDate versaoSistema, Sala sala, double alcanceSensores, double velocidade) {
-    super(id, nome, modelo, bateria, versaoSistema, sala);
+  public RoboExplorador(int id, String nome, String modelo,int bateria, LocalDate versaoSistema, Sala sala, double alcanceSensores, double velocidade) {
+
     if (alcanceSensores <= 0) {
       throw new IllegalArgumentException("O Alcance dos sensores nao pode ser negativo");
     }
     if (velocidade <= 0) {
       throw new IllegalArgumentException("A velocidade tem de ser positiva");
     }
+    super(id, nome, modelo,bateria, versaoSistema, sala);
     this.alcanceSensores = alcanceSensores;
     this.velocidade = velocidade;
   }

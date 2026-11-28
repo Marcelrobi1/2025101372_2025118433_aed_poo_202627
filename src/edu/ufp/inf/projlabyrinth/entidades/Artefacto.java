@@ -1,17 +1,16 @@
-package edu.ufp.inf.projlabyrinth.artefacto;
+package edu.ufp.inf.projlabyrinth.entidades;
 
 import java.time.LocalDateTime;
 import java.util.Objects;
 
-/**Clase abstrata Artefacto
+/**
+ * Clase abstrata de Artefacto
  * Atributos gerais dos artefactos
  * Construtor
- * Metodos gerais de cada artefactos*/
+ * Metodos gerais de cada artefactos
+ */
+public abstract class Artefacto extends Entidade {
 
-public abstract class Artefacto {
-
-
-  private String id;
 
   private String descricao;
 
@@ -23,21 +22,26 @@ public abstract class Artefacto {
 
   private LocalDateTime dataDescoberta;
 
-  /**Construtor da Clase abstrata artefactos
+  /**
+   * Construtor da Clase abstrata artefactos
    * Não aceita id nulo ou vazio
    * Não aceita peso inferior ou igual a zero
-   * O valor cientifico não pode ser inferior ou igual a zero*/
-  public Artefacto(String id, String descricao, double peso, double valorCientifico, int impactoOperacional, LocalDateTime dataDescoberta) {
-    if (id == null || id.isBlank()) {
-      throw new IllegalArgumentException("O id não pode ser vazio");
-    }
+   * O valor cientifico não pode ser inferior ou igual a zero @param id the id
+   *
+   * @param descricao          the descricao
+   * @param peso               the peso
+   * @param valorCientifico    the valor cientifico
+   * @param impactoOperacional the impacto operacional
+   * @param dataDescoberta     the data descoberta
+   */
+  public Artefacto(int id, String descricao, double peso, double valorCientifico, int impactoOperacional, LocalDateTime dataDescoberta) {
     if (peso <= 0) {
       throw new IllegalArgumentException("Peso não pode ser inferior ou igual a 0");
     }
     if (valorCientifico <= 0) {
       throw new IllegalArgumentException("Valor cientifico não pode ser inferior ou igual a 0");
     }
-    this.id = id;
+    super(id);
     this.descricao = descricao;
     this.peso = peso;
     this.valorCientifico = valorCientifico;
@@ -47,48 +51,74 @@ public abstract class Artefacto {
 
   //GETTERS
 
-  /**Obter Id do artefacto*/
-  public String getId() {
-    return id;
-  }
-  /**Obter descrição do artefacto*/
+  /**
+   * Obter descrição do artefacto
+   * @return descricao
+   */
   public String getDescricao() {
     return descricao;
   }
-  /**Obter Peso do artefacto*/
+
+  /**
+   * Obter Peso do artefacto
+   * @return  peso
+   */
   public double getPeso() { return peso;}
 
-  /**Obter Valor cientifico do artefacto*/
+  /**
+   * Obter Valor cientifico do artefacto
+   * @return valor cientifico
+   */
   public double getValorCientifico() {
     return valorCientifico;
   }
 
-  /**Obter Impacto Operacional do artefacto*/
+  /**
+   * Obter Impacto Operacional do artefacto
+   * @return impacto operacional
+   */
   public int getImpactoOperacional() {
     return impactoOperacional;
   }
-  /**Obter Data de descoberta do artefacto*/
+
+  /**
+   * Obter Data de descoberta do artefacto
+   * @return data descoberta
+   */
   public LocalDateTime getDataDescoberta() {
     return dataDescoberta;
   }
 
   //SETTERS
 
-  /**Adicionar descrição*/
+  /**
+   * Adicionar descrição
+   * @param descricao descrição do Artefacto
+   */
   public void setDescricao(String descricao) {
     this.descricao = descricao;
   }
-  /**Adicionar peso*/
+
+  /**
+   * Adicionar peso
+   * @param peso do artefacto
+   */
   public void setPeso(double peso) {
     this.peso = peso;
   }
 
-  /**Adicionar valor cientifico*/
+  /**
+   * Adicionar valor cientifico
+   * @param valorCientifico do artefacto
+   */
   public void setValorCientifico(double valorCientifico) {
     this.valorCientifico = valorCientifico;
   }
 
-  /**Adicionar impacto opracional*/
+  /**
+   * Adicionar impacto opracional
+   * @param impactoOperacional do artefacto
+   */
   public void setImpactoOperacional(int impactoOperacional) {
     this.impactoOperacional = impactoOperacional;
   }
@@ -109,13 +139,18 @@ public abstract class Artefacto {
 
   @Override
   public int hashCode() {
-    return id.hashCode();
+    return this.hashCode();
   }
 
 
-  /**Função astrata, cada artefacto tem um tipo de risco diferente*/
+  /**
+   * Função astrata, cada artefacto tem um tipo de risco diferente @return  the double
+   */
   public abstract double calcularRisco();
-  /**Função astrata, cada artefacto tem uma descrição unica*/
+
+  /**
+   * Função astrata, cada artefacto tem uma descrição unica @return  the string
+   */
   public abstract String descrever();
 
 }
