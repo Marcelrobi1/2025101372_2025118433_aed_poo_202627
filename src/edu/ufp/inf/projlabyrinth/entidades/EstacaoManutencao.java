@@ -23,7 +23,10 @@ public class EstacaoManutencao extends Sala {
    * @param tipoServico tipo de serviço, que não pode ser nulo
    * @throws IllegalArgumentException se algum dos dados obrigatórios for inválido
    */
-  public EstacaoManutencao(int id, String nome, LocalDate dataDeteccao, TipoServico tipoServico) {
+  public EstacaoManutencao(int id, String nome, TipoZona tipoZona, int nivelSeguranca,
+                           double indicePerigo, LocalDate dataDeteccao, TipoServico tipoServico) {
+
+    super(id, nome, tipoZona, nivelSeguranca, indicePerigo, dataDeteccao);
 
     // Validações
 
@@ -31,24 +34,7 @@ public class EstacaoManutencao extends Sala {
       throw new IllegalArgumentException("O tipo de serviço não pode ser nulo!");
     }
 
-    super(id, nome, dataDeteccao);
     this.tipoServico = tipoServico;
-  }
-
-  /**
-   * Obtém o identificador da estação.
-   * @return identificador da estação
-   */
-  public int getId() {
-    return id;
-  }
-
-  /**
-   * Obtém o nome da estação.
-   * @return nome da estação
-   */
-  public String getNome() {
-    return nome;
   }
 
   /**
@@ -59,14 +45,6 @@ public class EstacaoManutencao extends Sala {
     return tipoServico;
   }
 
-  /**Atribui o nome
-   * @param nome não pode ser null nem vazio*/
-  public void setNome(String nome) {
-    if (nome == null || nome.isBlank()) {
-      throw new IllegalArgumentException("O nome da estação não pode ser nulo!");
-    }
-    this.nome = nome;
-  }
 
   /**Atribui o Tipo de serviço
    * @param tipoServico não pode ser null*/
@@ -127,17 +105,17 @@ public class EstacaoManutencao extends Sala {
     if (this == o) return true;
     if (o == null || getClass() != o.getClass()) return false;
     EstacaoManutencao that = (EstacaoManutencao) o;
-    return Objects.equals(id, that.id);
+    return Objects.equals(this.getId(), that.getId());
   }
 
   /**
    * Devolve o código hash da estação, calculado a partir do identificador.
    * @return código hash da estação
    */
-  @Override
-  public int hashCode() {
-    return Objects.hash(id);
-  }
+//  @Override
+//  public int hashCode() {
+//    return Objects.hash(id);
+//  }
 
   /**
    * Devolve uma representação textual da estação.
@@ -146,8 +124,8 @@ public class EstacaoManutencao extends Sala {
   @Override
   public String toString() {
     return "EstacaoManutencao{" +
-            "id='" + id + '\'' +
-            ", nome='" + nome + '\'' +
+            "id='" + this.getId() + '\'' +
+            ", nome='" + this.getNome() + '\'' +
             ", tipoServico='" + tipoServico + '\'' +
             '}';
   }

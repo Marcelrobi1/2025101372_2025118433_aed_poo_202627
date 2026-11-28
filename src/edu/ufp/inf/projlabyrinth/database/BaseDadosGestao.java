@@ -17,13 +17,18 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class BaseDadosGestao implements DBGestaoPesquisasI, DBGestaoEntidadesI {
-  private final SeparateChainingHashST<String, Robo> robos = new SeparateChainingHashST<>();
-  private final SeparateChainingHashST<String, Sala> salas = new SeparateChainingHashST<>();
-  private final SeparateChainingHashST<String, EstacaoManutencao> estacoes = new SeparateChainingHashST<>();
-  private final SeparateChainingHashST<String, Artefacto> artefactos= new SeparateChainingHashST<>();
-  private final SeparateChainingHashST<String, RegistoEvento> registos = new SeparateChainingHashST<>();
+  private final SeparateChainingHashST<Integer, Robo> robos = new SeparateChainingHashST<>();
+  private final SeparateChainingHashST<Integer, Sala> salas = new SeparateChainingHashST<>();
+  private final SeparateChainingHashST<Integer, EstacaoManutencao> estacoes = new SeparateChainingHashST<>();
+  private final SeparateChainingHashST<Integer, Artefacto> artefactos= new SeparateChainingHashST<>();
+  private final SeparateChainingHashST<Integer, RegistoEvento> registos = new SeparateChainingHashST<>();
   //PEDRO: acrescenta aqui as tabelas faltantes
 
+  private void verificarId(int id){
+    if (id <= 0 || id >= salas.size()) {
+      throw new IllegalArgumentException("Id nulo, entidade invalida!");
+    }
+  }
   //Sala
   @Override
   public boolean inserirSala(Sala sala) {
@@ -36,19 +41,15 @@ public class BaseDadosGestao implements DBGestaoPesquisasI, DBGestaoEntidadesI {
   }
 
   @Override
-  public Sala obterSala(String id) {
-    if (id == null||id.isBlank()) {
-      throw new IllegalArgumentException("Id nulo, Sala Invalida ");
-    }
+  public Sala obterSala(int id) {
+    this.verificarId(id);
     if (salas.contains(id)) {return salas.get(id);}
     return null;
   }
 
   @Override
-  public Sala removerSala(String id) {
-    if (id == null||id.isBlank()) {
-      throw new IllegalArgumentException("Id nulo, Sala Invalida ");
-    }
+  public Sala removerSala(int id) {
+    this.verificarId(id);
     if (!salas.contains(id)) {return null;}
     Sala sala = salas.get(id);
     salas.delete(id);
@@ -56,23 +57,21 @@ public class BaseDadosGestao implements DBGestaoPesquisasI, DBGestaoEntidadesI {
   }
 
   @Override
-  public boolean editarSala(String id, int nivelSeguranca, double indicePerigo) {
+  public boolean editarSala(int id, int nivelSeguranca, double indicePerigo) {
     return false;
   }
 
   /**POR DEFINIR*/
   @Override
-  public boolean editarSala(String id, int nivelSeguranca, Double indicePerigo){
-    if (id == null||id.isBlank()) {
-      throw new IllegalArgumentException("Id nulo, Sala Invalida ");
-    }
+  public boolean editarSala(int id, int nivelSeguranca, Double indicePerigo){
+    verificarId(id);
     return true;
   }
 
   @Override
   public List<Sala> listarSalas() {
     List <Sala> listaSalas = new ArrayList<>();
-    for (String id : salas.keys()) {
+    for (int id : salas.keys()) {
       listaSalas.add(salas.get(id));
     }
     return listaSalas;
@@ -87,10 +86,8 @@ public class BaseDadosGestao implements DBGestaoPesquisasI, DBGestaoEntidadesI {
     return true;
   }
   @Override
-  public EstacaoManutencao obterEstacao(String id) {
-    if (id == null||id.isBlank()) {
-      throw new IllegalArgumentException("Id nulo, Estacao Invalida ");
-    }
+  public EstacaoManutencao obterEstacao(int id) {
+    verificarId(id);
     if (estacoes.contains(id)) {return estacoes.get(id);}
     return null;
   }
@@ -101,10 +98,8 @@ public class BaseDadosGestao implements DBGestaoPesquisasI, DBGestaoEntidadesI {
   }
 
   @Override
-  public EstacaoManutencao removerEstacao(String id) {
-    if (id == null||id.isBlank()) {
-      throw new IllegalArgumentException("Id nulo, Estacao Invalida ");
-    }
+  public EstacaoManutencao removerEstacao(int id) {
+    verificarId(id);
     if (!estacoes.contains(id)) {return null;}
     EstacaoManutencao estacaoManutencao = estacoes.get(id);
     estacoes.delete(id);
@@ -112,7 +107,7 @@ public class BaseDadosGestao implements DBGestaoPesquisasI, DBGestaoEntidadesI {
   }
 
   @Override
-  public boolean editarEstacao(String id, String nome, String tipoServico) {
+  public boolean editarEstacao(int id, String nome, String tipoServico) {
     return false;
   }
 
@@ -200,7 +195,7 @@ public class BaseDadosGestao implements DBGestaoPesquisasI, DBGestaoEntidadesI {
       throw new IllegalArgumentException("A data inicial não pode ser posterior à data final");
     }
     List<RegistoEvento> resultado = new ArrayList<>();
-    for (String id : registos.keys()) {
+    for (int id : registos.keys()) {
       RegistoEvento registo = registos.get(id);
       LocalDateTime data = registo.getTimestamp();
       if (data != null && !data.isBefore(de) && !data.isAfter(ate)) {
@@ -210,10 +205,8 @@ public class BaseDadosGestao implements DBGestaoPesquisasI, DBGestaoEntidadesI {
     return resultado;
   }
 
-  boolean editarEstacao(String id, String nome, TipoServico tipoServico){
-    if (id == null||id.isBlank()) {
-      throw new IllegalArgumentException("Id nulo, Estacao Invalida ");
-    }
+  boolean editarEstacao(int id, String nome, TipoServico tipoServico){
+    verificarId(id);
     if (!estacoes.contains(id)) {return false;}
 
     EstacaoManutencao estacaoManutencao = estacoes.get(id);
@@ -239,7 +232,7 @@ public class BaseDadosGestao implements DBGestaoPesquisasI, DBGestaoEntidadesI {
 
   public List<EstacaoManutencao> listarEstacoes() {
     List<EstacaoManutencao> listaEstacoes = new ArrayList<>();
-    for (String id : estacoes.keys()) {
+    for (int id : estacoes.keys()) {
       listaEstacoes.add(estacoes.get(id));
     }
     return listaEstacoes;
@@ -261,10 +254,8 @@ public class BaseDadosGestao implements DBGestaoPesquisasI, DBGestaoEntidadesI {
    *@param id não pode ser nulo
    * @return Objeto Robo */
   @Override
-  public Robo obterRobo(String id) {
-    if (id==null || id.isBlank()){
-      throw new IllegalArgumentException("Id nulo, Robo invalido");
-    }
+  public Robo obterRobo(int id) {
+    verificarId(id);
     if (robos.contains(id)) {return robos.get(id);}
     return null;
   }
@@ -273,10 +264,8 @@ public class BaseDadosGestao implements DBGestaoPesquisasI, DBGestaoEntidadesI {
    * @return robo se não existir na tabela senao devolve null
    * */
   @Override
-  public Robo removerRobo(String id) {
-    if (id==null || id.isBlank()){
-      throw new IllegalArgumentException("Id nulo, Robo invalido");
-    }
+  public Robo removerRobo(int id) {
+    verificarId(id);
     if (!robos.contains(id)){
       return null;
     }
@@ -292,10 +281,8 @@ public class BaseDadosGestao implements DBGestaoPesquisasI, DBGestaoEntidadesI {
    * @return true se edita o robo exitosamente, false se o robo não existir na tabela
    * @throws IllegalArgumentException se o Id for null ou se parametros nome e modelo forem null em simultaneo */
   @Override
-  public boolean editarRobo(String id, String nome, String modelo){
-    if (id==null || id.isBlank()){
-      throw new IllegalArgumentException("Id nulo, Robo invalido");
-    }
+  public boolean editarRobo(int id, String nome, String modelo){
+    verificarId(id);
     if (!robos.contains(id)){
       return false;
     }
@@ -323,7 +310,7 @@ public class BaseDadosGestao implements DBGestaoPesquisasI, DBGestaoEntidadesI {
   @Override
   public List<Robo> listarRobos(){
     List<Robo> lista = new ArrayList<>();
-    for (String id : robos.keys()){
+    for (int id : robos.keys()){
       lista.add(robos.get(id));
     }
     return lista;
@@ -335,17 +322,17 @@ public class BaseDadosGestao implements DBGestaoPesquisasI, DBGestaoEntidadesI {
   }
 
   @Override
-  public Artefacto removerArtefacto(String id) {
+  public Artefacto removerArtefacto(int id) {
     return null;
   }
 
   @Override
-  public boolean editarArtefacto(String id, String descicao, double peso) {
+  public boolean editarArtefacto(int id, String descicao, double peso) {
     return false;
   }
 
   @Override
-  public Artefacto obterArtefacto(String id) {
+  public Artefacto obterArtefacto(int id) {
     return null;
   }
 

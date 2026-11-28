@@ -118,25 +118,10 @@ public abstract class Robo extends Entidade {
     return modelo;
   }
 
-  /**
-   * Obter nome.
-   *
-   * @return nome do Robo
-   */
-  public String getNome() {
-    return nome;
-  }
 
 
   /*SETTERS da clase Robo*/
 
-    /**Atribuir nome
-     * Atibui o nome ao Robo
-   * @param nome nome do robo
-   */
-  public void setNome(String nome) {
-    this.nome = nome;
-  }
 
   /**
    * Atribuir modelo.
@@ -250,17 +235,17 @@ public abstract class Robo extends Entidade {
   public boolean equals(Object o) {
     if (o == null || getClass() != o.getClass()) return false;
     Robo robo = (Robo) o;
-    return Objects.equals(id, robo.id);
+    return Objects.equals(this.getId(), robo.getId());
   }
 
-  @Override
-  public int hashCode() {
-    return Objects.hashCode(id);
-  }
+//  @Override
+//  public int hashCode() {
+//    return Objects.hashCode(id);
+//  }
 
   @Override
   public String toString() {
-    return "Robo{id='" + id + "', nome='" + nome + "', modelo='" + modelo
+    return "Robo{id='" + this.getId() + "', nome='" + this.getNome() + "', modelo='" + modelo
             + "', estado=" + estado + ", bateria=" + bateria
             + ", versaoSistema=" + versaoSistema
             + ", sala=" + (sala != null ? sala.getId() : null)

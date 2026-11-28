@@ -35,13 +35,13 @@ public abstract class Artefacto extends Entidade {
    * @param dataDescoberta     the data descoberta
    */
   public Artefacto(int id, String descricao, double peso, double valorCientifico, int impactoOperacional, LocalDateTime dataDescoberta) {
+    super(id, null);
     if (peso <= 0) {
       throw new IllegalArgumentException("Peso não pode ser inferior ou igual a 0");
     }
     if (valorCientifico <= 0) {
       throw new IllegalArgumentException("Valor cientifico não pode ser inferior ou igual a 0");
     }
-    super(id);
     this.descricao = descricao;
     this.peso = peso;
     this.valorCientifico = valorCientifico;
@@ -134,7 +134,7 @@ public abstract class Artefacto extends Entidade {
   public boolean equals(Object o) {
     if (o == null || getClass() != o.getClass()) return false;
     Artefacto artefacto = (Artefacto) o;
-    return Objects.equals(id, artefacto.id);
+    return Objects.equals(this.getId(), artefacto.getId());
   }
 
   @Override

@@ -66,13 +66,6 @@ public class Sala extends Entidade {
     this.estacoes = new ArrayList<>();
   }
 
-  public Sala(int id, String nome, LocalDate dataDeteccao) {
-    super(id, nome);
-    if (dataDeteccao == null) {
-      throw new IllegalArgumentException("Data Invalida");
-    }
-    this.dataDeteccao = dataDeteccao;
-  }
 
   /**
    * Verifica se a sala apresenta risco elevado para os robôs.
@@ -280,19 +273,10 @@ public class Sala extends Entidade {
     if (o == null || getClass() != o.getClass()) return false;
     Sala sala = (Sala) o;
     // Duas salas são iguais se tiverem exatamente o mesmo ID
-    if (id != sala.id) return false;
+    if (this.getId() != sala.getId()) return false;
     return true;
   }
 
-  /**
-   * Devolve o código hash da sala, calculado a partir do objeto.
-   * @return código hash da sala
-   */
-  @Override
-  public int hashCode() {
-    // Gera um código numérico baseado
-    return this.hashCode();
-  }
 
   /**
    * Devolve uma representação textual da sala.
@@ -300,13 +284,7 @@ public class Sala extends Entidade {
    */
   @Override
   public String toString() {
-    return "Sala{" +
-            "id= " + id + '\'' +
-            ", tipoZona=" + tipoZona +
-            ", nivelSeguranca=" + nivelSeguranca +
-            ", indicePerigo=" + indicePerigo +
-            ", dataDeteccao=" + dataDeteccao +
-            '}';
+    return getClass().getSimpleName() + "[id=" + this.getId() + ", nome=" + this.getNome() + "]";
   }
 
 }

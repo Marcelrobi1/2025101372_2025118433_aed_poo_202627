@@ -1,4 +1,4 @@
-package edu.ufp.inf.projlabyrinth.entidades;
+package edu.ufp.inf.projlabyrinth.labirinto;
 
 public enum TipoPeso {
     DISTANCIA,

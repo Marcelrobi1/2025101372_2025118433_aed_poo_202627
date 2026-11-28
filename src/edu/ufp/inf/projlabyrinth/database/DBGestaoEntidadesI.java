@@ -13,34 +13,35 @@ import java.util.List;
 public interface DBGestaoEntidadesI {
     //Robos
     boolean inserirRobo(Robo robo);
-    Robo removerRobo(String id);
-    boolean editarRobo(String id, String nome, String modelo);
-    Robo obterRobo(String id);
+    Robo removerRobo(int id);
+    boolean editarRobo(int id, String nome, String modelo);
+    Robo obterRobo(int id);
     List<Robo> listarRobos();
 
     //Artefactos
     boolean inserirArtefacto(Artefacto artefacto);
-    Artefacto removerArtefacto(String id);
-    boolean editarArtefacto(String id, String descicao, double peso );
-    Artefacto obterArtefacto(String id);
+    Artefacto removerArtefacto(int id);
+    boolean editarArtefacto(int id, String descicao, double peso );
+    Artefacto obterArtefacto(int id);
     List<Artefacto> listarArtefactos();
 
     //Salas
     boolean inserirSala(Sala sala);
-    Sala removerSala(String id);
-    boolean editarSala(String id, int nivelSeguranca, double indicePerigo);
-    Sala obterSala(String id);
+    Sala removerSala(int id);
+    boolean editarSala(int id, int nivelSeguranca, double indicePerigo);
+    Sala obterSala(int id);
 
-    boolean editarSala(String id, int nivelSeguranca, Double indicePerigo);
+    boolean editarSala(int id, int nivelSeguranca, Double indicePerigo);
 
     List<Sala> listarSalas();
 
     //Estações
     boolean inserirEstacao(EstacaoManutencao estacaoManutencao);
-    EstacaoManutencao removerEstacao(String id);
-    boolean editarEstacao(String id, String nome, String tipoServico);
-    EstacaoManutencao obterEstacao(String id);
+    EstacaoManutencao removerEstacao(int id);
+    boolean editarEstacao(int id, String nome, String tipoServico);
+    EstacaoManutencao obterEstacao(int id);
     List<EstacaoManutencao> listarEstacao();
+
 
 
 }
