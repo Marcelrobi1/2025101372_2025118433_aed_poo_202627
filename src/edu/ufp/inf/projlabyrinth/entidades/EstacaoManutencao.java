@@ -1,67 +1,45 @@
-package edu.ufp.inf.projlabyrinth.labirinto;
+package edu.ufp.inf.projlabyrinth.entidades;
 
-import edu.ufp.inf.projlabyrinth.robo.EstadoRobo;
-import edu.ufp.inf.projlabyrinth.robo.Robo;
-
-import java.util.List;
+import java.time.LocalDate;
 import java.util.Objects;
 
 /**
  * Representa uma estação de manutenção associada a uma sala do labirinto.
  * Guarda a informação sobre os serviços disponibilizados, a capacidade e o
  */
-public class EstacaoManutencao {
+public class EstacaoManutencao extends Sala {
 
-  private final String id;
 
-  private String nome;
 
   private TipoServico tipoServico;
 
-  private Sala sala;
-
   /**
    * Cria uma estação de manutenção com os dados indicados.
+   * Herdado da clase sala:
+   *            @param id, identificador da estação de manutenção
+   *            @param nome, nome da estação
+   *            @param dataDeteccao,
    *
-   * @param id identificador da estação, que não pode ser nulo nem vazio
-   * @param nome nome da estação, que não pode ser nulo nem vazio
    * @param tipoServico tipo de serviço, que não pode ser nulo
-   * @param sala sala à qual a estação está associada, que não pode ser nula
    * @throws IllegalArgumentException se algum dos dados obrigatórios for inválido
    */
-  public EstacaoManutencao(String id, String nome, TipoServico tipoServico, Sala sala) {
+  public EstacaoManutencao(int id, String nome, LocalDate dataDeteccao, TipoServico tipoServico) {
 
     // Validações
-    if (id == null || id.isBlank()) {
-      throw new IllegalArgumentException("O ID da estação de manutenção não pode ser nulo!");
-    }
-
-    if (nome == null || nome.isBlank()) {
-      throw new IllegalArgumentException("O nome da estação não pode ser nulo!");
-    }
 
     if (tipoServico == null) {
       throw new IllegalArgumentException("O tipo de serviço não pode ser nulo!");
     }
 
-    if (sala == null) {
-      throw new IllegalArgumentException("A estação de manutenção tem de estar associada a uma sala válida!");
-    }
-
-
-
-    this.id = id;
-    this.nome = nome;
+    super(id, nome, dataDeteccao);
     this.tipoServico = tipoServico;
-    this.sala = sala;
-    sala.adicionarEstacao(this);
   }
 
   /**
    * Obtém o identificador da estação.
    * @return identificador da estação
    */
-  public String getId() {
+  public int getId() {
     return id;
   }
 
@@ -79,14 +57,6 @@ public class EstacaoManutencao {
    */
   public TipoServico getTipoServico() {
     return tipoServico;
-  }
-
-  /**
-   * Obtém a sala à qual a estação está associada.
-   * @return sala associada à estação
-   */
-  public Sala getSala() {
-    return sala;
   }
 
   /**Atribui o nome
@@ -107,15 +77,6 @@ public class EstacaoManutencao {
     this.tipoServico = tipoServico;
   }
 
-  /**Atribui a sala
-   * @param sala não pode ser null*/
-  public void setSala(Sala sala) {
-    if (sala == null) {
-      throw new IllegalArgumentException("A estação de manutenção tem de estar associada a uma sala válida!");
-    }
-    this.sala = sala;
-    sala.adicionarEstacao(this);
-  }
 
   /**
    * Realiza o atendimento completo de um robô na estação de manutenção.
@@ -130,8 +91,8 @@ public class EstacaoManutencao {
     if (r == null) {
       throw new IllegalArgumentException("O robô não pode ser nulo!");
     }
-    if (!this.sala.contemRobo(r)) {
-      throw new IllegalStateException("O robô não está na sala da estação de manutenção!");
+    if (!this.contemRobo(r)) {
+      throw new IllegalStateException("O robô não está na estação de manutenção!");
     }
     if (r.getEstado() == EstadoRobo.INATIVO) {
       throw new IllegalStateException("O robô está inativo e não pode ser atendido!");
@@ -188,7 +149,6 @@ public class EstacaoManutencao {
             "id='" + id + '\'' +
             ", nome='" + nome + '\'' +
             ", tipoServico='" + tipoServico + '\'' +
-            ", sala=" + (sala != null ? sala.getId() : null) +
             '}';
   }
 }

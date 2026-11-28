@@ -1,4 +1,4 @@
-package edu.ufp.inf.projlabyrinth.labirinto;
+package edu.ufp.inf.projlabyrinth.entidades;
 
 public enum TipoZona {
 

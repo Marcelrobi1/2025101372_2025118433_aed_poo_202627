@@ -37,17 +37,6 @@ public class RegistoManutencao extends RegistoEvento {
         return estacaoId;
     }
 
-    /**
-     * Altera o identificador da estação onde foi efetuada a manutenção.
-     * @param estacaoId novo identificador da estação, que não pode ser nulo nem vazio
-     * @throws IllegalArgumentException se o identificador for nulo ou vazio
-     */
-    public void setEstacaoId(String estacaoId) {
-        if (estacaoId == null || estacaoId.trim().isEmpty()) {
-            throw new IllegalArgumentException("O ID da estação não pode ser nulo ou vazio!");
-        }
-        this.estacaoId = estacaoId;
-    }
 
     /**
      * Obtém o nível de bateria do robô antes da manutenção.
@@ -118,17 +107,19 @@ public class RegistoManutencao extends RegistoEvento {
      *                                  ou se algum nível de bateria estiver fora do intervalo de 0 a 100
      */
     public RegistoManutencao(String id, String estacaoId, double bateriaAntes, double bateriaDepois, boolean reparado, String robotId, String salaId) {
-        super(id, java.time.LocalDateTime.now(), robotId, salaId);
-
-        if (estacaoId == null || estacaoId.trim().isEmpty()) {
-        throw new IllegalArgumentException("O ID da estação não pode ser nulo ou vazio!");
+        if (estacaoId == null || estacaoId.isBlank()) {
+            throw new IllegalArgumentException("O ID da estação não pode ser nulo ou vazio!");
         }
         if (bateriaAntes < 0.0 || bateriaAntes > 100.0) {
-        throw new IllegalArgumentException("O valor da bateria antes da manutenção deve estar entre 0 e 100!");
+            throw new IllegalArgumentException("O valor da bateria antes da manutenção deve estar entre 0 e 100!");
         }
         if (bateriaDepois < 0.0 || bateriaDepois > 100.0) {
-        throw new IllegalArgumentException("O valor da bateria depois da manutenção deve estar entre 0 e 100!");
+            throw new IllegalArgumentException("O valor da bateria depois da manutenção deve estar entre 0 e 100!");
         }
+
+        super(id, java.time.LocalDateTime.now(), robotId, salaId);
+
+
 
         this.estacaoId = estacaoId;
         this.bateriaAntes = bateriaAntes;

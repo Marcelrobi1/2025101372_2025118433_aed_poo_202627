@@ -1,30 +1,69 @@
-package edu.ufp.inf.projlabyrinth.artefacto;
+package edu.ufp.inf.projlabyrinth.entidades;
 
 import java.time.LocalDateTime;
 
+/**
+ * Clase de Material radioativo.
+ */
 public class MaterialRadioativo extends Artefacto implements Perigoso {
 
-  public MaterialRadioativo(String id, String descricao, double peso, double valorCientifico, int impactoOperacional, LocalDateTime dataDescoberta, double nivelRadiacao, double meiaVidaAnos) {
+  private double nivelRadiacao;
 
-    super(id, descricao, peso, valorCientifico, impactoOperacional, dataDescoberta);
+  private double meiaVidaAnos;
+
+
+  /**
+   * Construtor de Material radioativo.
+   *
+   * @param id                 o id
+   * @param descricao          a descricao
+   * @param peso               o peso
+   * @param valorCientifico    o valor cientifico
+   * @param impactoOperacional o impacto operacional
+   * @param dataDescoberta     a data descoberta
+   * @param nivelRadiacao      o nivel radiacao não pode ser negativo nem zero
+   * @param meiaVidaAnos       a meia vida anos não pode ser negativa nem zero
+   */
+  public MaterialRadioativo(int id, String descricao, double peso, double valorCientifico, int impactoOperacional, LocalDateTime dataDescoberta, double nivelRadiacao, double meiaVidaAnos) {
     if (nivelRadiacao <= 0) {
       throw new IllegalArgumentException("O nível de radiação não pode ser inferior ou igual a 0");
     }
     if (meiaVidaAnos <= 0) {
       throw new IllegalArgumentException("A meia-vida não pode ser inferior ou igual a 0");
     }
+
+    super(id, descricao, peso, valorCientifico, impactoOperacional, dataDescoberta);
+
     this.nivelRadiacao = nivelRadiacao;
     this.meiaVidaAnos = meiaVidaAnos;
   }
 
-  private double nivelRadiacao;
-
-  private double meiaVidaAnos;
+  //GETTERS
+  /**
+   * Obter nivel radiacao.
+   *
+   * @return o nivel radiação
+   */
 
   public double getNivelRadiacao() {
     return nivelRadiacao;
   }
 
+  /**
+   * Obter meia vida anos.
+   *
+   * @return a meia vida anos
+   */
+  public double getMeiaVidaAnos() {
+    return meiaVidaAnos;
+  }
+
+
+  /**
+   * Atribuir nivel radiacao.
+   *
+   * @param nivelRadiacao o nivel radiacao não pode ser negativo nem zero
+   */
   public void setNivelRadiacao(double nivelRadiacao) {
     if (nivelRadiacao <= 0) {
       throw new IllegalArgumentException("O nível de radiação não pode ser inferior ou igual a 0");
@@ -32,10 +71,12 @@ public class MaterialRadioativo extends Artefacto implements Perigoso {
     this.nivelRadiacao = nivelRadiacao;
   }
 
-  public double getMeiaVidaAnos() {
-    return meiaVidaAnos;
-  }
 
+  /**
+   * Atribuir meia vida anos.
+   *
+   * @param meiaVidaAnos a meia vida anos não poder ser negativa nem zero
+   */
   public void setMeiaVidaAnos(double meiaVidaAnos) {
     if (meiaVidaAnos <= 0) {
       throw new IllegalArgumentException("A meia-vida não pode ser inferior ou igual a 0");

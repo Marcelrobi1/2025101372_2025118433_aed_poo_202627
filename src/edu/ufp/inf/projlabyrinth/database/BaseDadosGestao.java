@@ -1,14 +1,14 @@
 package edu.ufp.inf.projlabyrinth.database;
 
 
-import edu.ufp.inf.projlabyrinth.artefacto.Artefacto;
-import edu.ufp.inf.projlabyrinth.labirinto.EstacaoManutencao;
-import edu.ufp.inf.projlabyrinth.labirinto.Sala;
-import edu.ufp.inf.projlabyrinth.labirinto.TipoServico;
-import edu.ufp.inf.projlabyrinth.labirinto.TipoZona;
+import edu.ufp.inf.projlabyrinth.entidades.Artefacto;
+import edu.ufp.inf.projlabyrinth.entidades.EstacaoManutencao;
+import edu.ufp.inf.projlabyrinth.entidades.Sala;
+import edu.ufp.inf.projlabyrinth.entidades.TipoServico;
+import edu.ufp.inf.projlabyrinth.entidades.TipoZona;
 import edu.ufp.inf.projlabyrinth.registo.RegistoEvento;
-import edu.ufp.inf.projlabyrinth.robo.EstadoRobo;
-import edu.ufp.inf.projlabyrinth.robo.Robo;
+import edu.ufp.inf.projlabyrinth.entidades.EstadoRobo;
+import edu.ufp.inf.projlabyrinth.entidades.Robo;
 import edu.princeton.cs.algs4.SeparateChainingHashST;
 
 import java.time.LocalDate;
@@ -16,7 +16,7 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-public class BaseDadosGestao implements DBGestaoPesquisas, DBGestaoEntidades {
+public class BaseDadosGestao implements DBGestaoPesquisasI, DBGestaoEntidadesI {
   private final SeparateChainingHashST<String, Robo> robos = new SeparateChainingHashST<>();
   private final SeparateChainingHashST<String, Sala> salas = new SeparateChainingHashST<>();
   private final SeparateChainingHashST<String, EstacaoManutencao> estacoes = new SeparateChainingHashST<>();

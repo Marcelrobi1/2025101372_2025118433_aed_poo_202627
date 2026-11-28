@@ -1,10 +1,6 @@
-package edu.ufp.inf.projlabyrinth.robo;
+package edu.ufp.inf.projlabyrinth.entidades;
 
 
-import edu.ufp.inf.projlabyrinth.artefacto.CristalEnergetico;
-import edu.ufp.inf.projlabyrinth.artefacto.MaterialRadioativo;
-import edu.ufp.inf.projlabyrinth.labirinto.Sala;
-import edu.ufp.inf.projlabyrinth.labirinto.TipoZona;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Objects;
@@ -34,33 +30,34 @@ public class TestRobos {
      * imprime a descrição do Robo Transportador*/
     public static void testRoboTransporte() {
         System.out.println("== RoboTransporte ==");
-        Sala s1 = new Sala("S1", "COR-1", TipoZona.CORREDOR, 5, 3, LocalDate.of(2026, 11, 1));
-        RoboTransporte t = new RoboTransporte("R3", "Transporte", "z1000", 80,
+        Sala s1 = new Sala(1, "COR-1", TipoZona.CORREDOR, 5, 3, LocalDate.of(2026, 11, 1));
+        Sala s2 = new Sala(2, "LAB-1", TipoZona.LABORATORIO, 4, 2, LocalDate.of(2026, 11, 1));
+        RoboTransporte t = new RoboTransporte(3, "Transporte", "z1000", 80,
                 LocalDate.of(2026, 10, 1), s1, 10, 0);
         LocalDateTime data = LocalDate.of(2026, 11, 1).atStartOfDay();
-        CristalEnergetico cristal = new CristalEnergetico("A1", "Cristal", 6, 3, 3, data, 5.8, 3);
-        MaterialRadioativo radioativo = new MaterialRadioativo("A2", "Material radioativo", 6, 3, 3, data, 5.8, 3);
-        CristalEnergetico leve = new CristalEnergetico("A3", "Cristal leve", 1, 3, 3, data, 1.0, 3);
+        CristalEnergetico cristal = new CristalEnergetico(1, "Cristal", 6, 3, 3, data, 5.8, 3);
+        MaterialRadioativo radioativo = new MaterialRadioativo(2, "Material radioativo", 6, 3, 3, data, 5.8, 3);
+        CristalEnergetico leve = new CristalEnergetico(3, "Cristal leve", 1, 3, 3, data, 1.0, 3);
 
 
-        verificar("cristal (6) cabe na capacidade 10", true, t.transportar(cristal));
+        verificar("cristal (6) cabe na capacidade 10", true, t.transportar(cristal, s2));
         verificar("carga atual passa a 6", 6.0, t.getCargaAtual());
-        verificar("material radioativo (6) já não cabe", false, t.transportar(radioativo));
+        verificar("material radioativo (6) já não cabe", false, t.transportar(radioativo, s2));
         verificar("a carga continua em 6", 6.0, t.getCargaAtual());
 
         t.removerArtefacto(cristal);
         verificar("carga volta a 0 depois de remover", 0.0, t.getCargaAtual());
 
         try {
-            t.transportar(null);
+            t.transportar(null, null);
             verificar("artefacto nulo", "IllegalArgumentException", "nenhuma exceção");
         } catch (IllegalArgumentException e) {
             verificar("artefacto nulo", "IllegalArgumentException", "IllegalArgumentException");
         }
 
-        t.transportar(leve);
+        t.transportar(leve, s2);
         try {
-            t.transportar(leve);
+            t.transportar(leve,s2);
             verificar("artefacto repetido", "IllegalArgumentException", "nenhuma exceção");
         } catch (IllegalArgumentException e) {
             verificar("artefacto repetido", "IllegalArgumentException", "IllegalArgumentException");
@@ -79,10 +76,10 @@ public class TestRobos {
      * imprime a descrição do robo explorador*/
     public static void testRoboExplorador() {
         System.out.println("== RoboExplorador ==");
-        Sala s1 = new Sala("S1", "COR-1", TipoZona.CORREDOR, 5, 3, LocalDate.of(2026, 11, 1));
-        Sala s2 = new Sala("S2", "LAB-1", TipoZona.LABORATORIO, 4, 2, LocalDate.of(2026, 11, 1));
-        RoboExplorador fraco = new RoboExplorador("R1", "Fraco", "z1000", 3, LocalDate.of(2026, 10, 1), s1, 6, 4);
-        RoboExplorador forte = new RoboExplorador("R2", "Forte", "z1000", 50, LocalDate.of(2026, 10, 1), s1, 6, 4);
+        Sala s1 = new Sala(1, "COR-1", TipoZona.CORREDOR, 5, 3, LocalDate.of(2026, 11, 1));
+        Sala s2 = new Sala(2, "LAB-1", TipoZona.LABORATORIO, 4, 2, LocalDate.of(2026, 11, 1));
+        RoboExplorador fraco = new RoboExplorador(1, "Fraco", "z1000", 3, LocalDate.of(2026, 10, 1), s1, 6, 4);
+        RoboExplorador forte = new RoboExplorador(2, "Forte", "z1000", 50, LocalDate.of(2026, 10, 1), s1, 6, 4);
 
         try {
             fraco.explorar(s2);

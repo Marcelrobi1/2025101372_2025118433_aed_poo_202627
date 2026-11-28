@@ -1,8 +1,6 @@
-package edu.ufp.inf.projlabyrinth.labirinto;
+package edu.ufp.inf.projlabyrinth.entidades;
 
-import edu.ufp.inf.projlabyrinth.artefacto.Artefacto;
 import edu.ufp.inf.projlabyrinth.registo.RegistoEvento;
-import edu.ufp.inf.projlabyrinth.robo.Robo;
 
 import java.util.List;
 import java.time.LocalDate;
@@ -12,11 +10,7 @@ import java.util.ArrayList;
  * Representa uma sala do labirinto e gere os robôs, artefactos, estações de
  * manutenção e registos de eventos associados.
  */
-public class Sala {
-
-  private String id;
-
-  private String codigo;
+public class Sala extends Entidade {
 
   private TipoZona tipoZona;
 
@@ -36,23 +30,17 @@ public class Sala {
 
   /**
    * Cria uma sala e inicializa as suas listas de gestão.
-   * @param id identificador da sala, que não pode ser nulo nem vazio
-   * @param codigo código da sala, que não pode ser nulo nem vazio
+   * @param nome da sala, que não pode ser nulo nem vazio
    * @param tipoZona tipo ou categoria da zona, que não pode ser nulo
    * @param nivelSeguranca nível de segurança, que não pode ser negativo
    * @param indicePerigo índice de perigo, que não pode ser negativo
    * @param dataDeteccao data de deteção da sala, que não pode ser nula
    * @throws IllegalArgumentException se algum dos dados obrigatórios for inválido
    */
-  public Sala(String id, String codigo, TipoZona tipoZona, int nivelSeguranca, double indicePerigo, LocalDate dataDeteccao) {
+  public Sala(int id, String nome, TipoZona tipoZona, int nivelSeguranca, double indicePerigo, LocalDate dataDeteccao) {
 
     // Validações
-    if (id == null || id.trim().isEmpty()) {
-      throw new IllegalArgumentException("O ID da sala não pode ser nulo!");
-    }
-    if (codigo == null || codigo.trim().isEmpty()) {
-      throw new IllegalArgumentException("O código da sala não pode ser nulo!");
-    }
+
     if (tipoZona == null) {
       throw new IllegalArgumentException("O tipo de Zona tem de ser definido!");
     }
@@ -66,8 +54,7 @@ public class Sala {
       throw new IllegalArgumentException("O índice de perigo não pode ser negativo!");
     }
 
-    this.id = id;
-    this.codigo = codigo;
+    super(id, nome);
     this.tipoZona = tipoZona;
     this.nivelSeguranca = nivelSeguranca;
     this.indicePerigo = indicePerigo;
@@ -77,6 +64,14 @@ public class Sala {
     this.eventos = new ArrayList<>();
     this.artefactos = new ArrayList<>();
     this.estacoes = new ArrayList<>();
+  }
+
+  public Sala(int id, String nome, LocalDate dataDeteccao) {
+    super(id, nome);
+    if (dataDeteccao == null) {
+      throw new IllegalArgumentException("Data Invalida");
+    }
+    this.dataDeteccao = dataDeteccao;
   }
 
   /**
@@ -173,30 +168,6 @@ public class Sala {
   }
 
   //GETTERS E SETTERS
-
-  /**
-   * Obtém o identificador da sala.
-   * @return identificador da sala
-   */
-  public String getId() {
-    return id;
-  }
-
-  /**
-   * Obtém o código da sala.
-   * @return código da sala
-   */
-  public String getCodigo() {
-    return codigo;
-  }
-
-  /**
-   * Altera o código da sala.
-   * @param codigo novo código da sala
-   */
-  public void setCodigo(String codigo) {
-    this.codigo = codigo;
-  }
 
   /**
    * Obtém o tipo de zona da sala.
@@ -309,17 +280,18 @@ public class Sala {
     if (o == null || getClass() != o.getClass()) return false;
     Sala sala = (Sala) o;
     // Duas salas são iguais se tiverem exatamente o mesmo ID
-    return id.equals(sala.id);
+    if (id != sala.id) return false;
+    return true;
   }
 
   /**
-   * Devolve o código hash da sala, calculado a partir do identificador.
+   * Devolve o código hash da sala, calculado a partir do objeto.
    * @return código hash da sala
    */
   @Override
   public int hashCode() {
-    // Gera um código numérico baseado no ID da sala
-    return id.hashCode();
+    // Gera um código numérico baseado
+    return this.hashCode();
   }
 
   /**
@@ -329,8 +301,7 @@ public class Sala {
   @Override
   public String toString() {
     return "Sala{" +
-            "id='" + id + '\'' +
-            ", codigo='" + codigo + '\'' +
+            "id= " + id + '\'' +
             ", tipoZona=" + tipoZona +
             ", nivelSeguranca=" + nivelSeguranca +
             ", indicePerigo=" + indicePerigo +

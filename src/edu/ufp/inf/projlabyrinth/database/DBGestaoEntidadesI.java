@@ -1,16 +1,16 @@
 package edu.ufp.inf.projlabyrinth.database;
 
-import edu.ufp.inf.projlabyrinth.artefacto.Artefacto;
-import edu.ufp.inf.projlabyrinth.labirinto.EstacaoManutencao;
-import edu.ufp.inf.projlabyrinth.labirinto.Sala;
-import edu.ufp.inf.projlabyrinth.robo.Robo;
+import edu.ufp.inf.projlabyrinth.entidades.Artefacto;
+import edu.ufp.inf.projlabyrinth.entidades.EstacaoManutencao;
+import edu.ufp.inf.projlabyrinth.entidades.Sala;
+import edu.ufp.inf.projlabyrinth.entidades.Robo;
 
 import java.util.List;
 
 /**Interface DB gestao de entidades
  * Define os metodos abstratos para inserir remove, editar obter e Listar
  * Robos, Artefactos, Salas e estações*/
-public interface DBGestaoEntidades {
+public interface DBGestaoEntidadesI {
     //Robos
     boolean inserirRobo(Robo robo);
     Robo removerRobo(String id);
