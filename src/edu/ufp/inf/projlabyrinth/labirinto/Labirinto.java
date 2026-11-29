@@ -4,24 +4,75 @@ import edu.princeton.cs.algs4.SeparateChainingHashST;
 import edu.ufp.inf.projlabyrinth.entidades.Sala;
 
 
+/**
+ * Clase Labirinto.
+ */
 public class Labirinto {
     private final EdgeWeightedDigraph ewd;
     private final SeparateChainingHashST<Integer, Sala> mapSalas = new SeparateChainingHashST<>();
     private TipoPeso pesoSeleccionado = TipoPeso.DISTANCIA;
 
+    /**
+     * Construtor do Labirinto.
+     *
+     * @param numSalas numero de salas que aceita o laberinto
+     */
     public Labirinto(int numSalas) { this.ewd = new EdgeWeightedDigraph(numSalas); }
 
+    /**
+     * Adicionar sala.
+     *
+     * @param s Objeto Sala não pode ser nulo, o id da sala não pode estar fora do intervalo do grafo, não pode haver duas slas iguais dentro do mapa
+     */
     public void adicionarSala(Sala s) {
+        if (s == null) throw new IllegalArgumentException("Sala null");
         if (s.getId() >= ewd.V()) throw new IllegalArgumentException("Id fora do intervalo do grafo");
         if (mapSalas.contains(s.getId())) throw new IllegalArgumentException("Id já existe");
         mapSalas.put(s.getId(), s);
     }
 
+    /**
+     * Adicionar ramo.
+     *
+     * @param origem    Sala de origem
+     * @param destino   Sala de destino
+     * @param distancia distancia de origem a destino
+     * @param tempo     O tempo em percorrer de origem ao destino
+     */
     public void adicionarRamo(Sala origem, Sala destino, double distancia, double tempo) {
+        if (origem == null || destino == null) throw new IllegalArgumentException("Origem ou Destino nulo");
+        if(this.getSala(origem.getId())==null || this.getSala(destino.getId()) ==null) throw new IllegalArgumentException("Sala não registrada");
         ewd.addEdge(new Ramo(this, origem, destino, distancia, tempo));
     }
+
+    /**
+     * Obter sala.
+     * Procura a sala no mapa por id
+     * @param id identificador da sala
+     * @return Sala
+     */
     public Sala getSala(int id) { return mapSalas.get(id); }
+
+    /**
+     * Obter ewd.
+     * Obter a estrutura do grafo
+     * @return ewd
+     */
     public EdgeWeightedDigraph getEWD() { return ewd; }
+
+    /**
+     * Obter peso selecionado.
+     *
+     * @return O peso selecionado
+     */
     public TipoPeso getPesoSeleccionado() { return pesoSeleccionado; }
-    public void setPesoSeleccionado(TipoPeso p) { this.pesoSeleccionado = p; }
+
+    /**
+     * Selecionar peso.
+     *
+     * @param p the p
+     */
+    public void setPesoSeleccionado(TipoPeso p) {
+        if (p==null) throw new IllegalArgumentException("Peso nulo");
+        this.pesoSeleccionado = p; }
 }

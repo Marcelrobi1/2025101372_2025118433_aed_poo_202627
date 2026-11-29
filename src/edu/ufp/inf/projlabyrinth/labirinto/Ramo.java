@@ -12,6 +12,15 @@ public class Ramo extends DirectedEdge {
     private final Labirinto labirinto;
     private final HashMap<TipoPeso, Double> pesos = new HashMap<>();
 
+    /**
+     * Construtor do Ramo.
+     *
+     * @param labirinto labirinto
+     * @param origem    Sala origem
+     * @param destino   Sala destino
+     * @param distancia distancia entre origem e destino
+     * @param tempo     tempo em percorrer de origem a destino
+     */
     public Ramo(Labirinto labirinto, Sala origem, Sala destino, double distancia, double tempo) {
         super(origem.getId(), destino.getId(), distancia);
         if (labirinto == null) throw new IllegalArgumentException("Labirinto não pode ser nulo");
@@ -22,7 +31,18 @@ public class Ramo extends DirectedEdge {
         pesos.put(TipoPeso.TEMPO, tempo);
     }
 
+    /**
+     * Obter distancia.
+     *
+     * @return distancia
+     */
     public double getDistancia() { return pesos.get(TipoPeso.DISTANCIA); }
+
+    /**
+     * Obter tempo.
+     *
+     * @return tempo
+     */
     public double getTempo()     { return pesos.get(TipoPeso.TEMPO); }
 
     @Override
