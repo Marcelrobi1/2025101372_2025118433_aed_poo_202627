@@ -35,7 +35,7 @@ public abstract class Artefacto extends Entidade {
    * @param dataDescoberta     the data descoberta
    */
   public Artefacto(int id, String descricao, double peso, double valorCientifico, int impactoOperacional, LocalDateTime dataDescoberta) {
-    super(id, null);
+    super(id, descricao);
     if (peso <= 0) {
       throw new IllegalArgumentException("Peso não pode ser inferior ou igual a 0");
     }

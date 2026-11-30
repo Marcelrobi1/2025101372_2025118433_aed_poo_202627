@@ -1,9 +1,10 @@
-package edu.ufp.inf.projlabyrinth.entidades; // ajusta para o package exato da pasta dos registos
+package edu.ufp.inf.projlabyrinth.teste; // ajusta para o package exato da pasta dos registos
 
 import edu.ufp.inf.projlabyrinth.registo.RegistoEvento;
 import edu.ufp.inf.projlabyrinth.registo.RegistoManutencao;
 import edu.ufp.inf.projlabyrinth.registo.RegistoPercurso;
 import edu.ufp.inf.projlabyrinth.registo.RegistoRecolha;
+import static edu.ufp.inf.projlabyrinth.teste.TestUtil.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -131,6 +132,7 @@ public class TestRegisto {
     }
 
     public static void main(String[] args) {
+
         TestRegisto();
     }
 }

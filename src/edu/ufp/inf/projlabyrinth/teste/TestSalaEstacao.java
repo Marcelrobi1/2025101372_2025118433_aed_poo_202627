@@ -1,7 +1,8 @@
-package edu.ufp.inf.projlabyrinth.entidades;
+package edu.ufp.inf.projlabyrinth.teste;
 
+import edu.ufp.inf.projlabyrinth.entidades.*;
+import static edu.ufp.inf.projlabyrinth.teste.TestUtil.*;
 import java.time.LocalDate;
-import java.util.Objects;
 
 /**
  * Testes estáticos de Sala e EstacaoManutencao (que é uma Sala).
@@ -10,43 +11,13 @@ import java.util.Objects;
 public class TestSalaEstacao {
 
     private static final LocalDate DATA = LocalDate.of(2026, 11, 1);
-    private static int falhas = 0;
 
-    /**
-     * Compara o resultado esperado com o obtido e imprime [OK] ou [FALHOU].
-     * @param descricao descrição do teste
-     * @param esperado valor esperado
-     * @param obtido valor obtido
-     */
-    private static void verificar(String descricao, Object esperado, Object obtido) {
-        boolean ok = Objects.equals(esperado, obtido);
-        if (!ok) falhas++;
-        System.out.println((ok ? "[OK]     " : "[FALHOU] ") + descricao
-                + " | esperado: " + esperado + " | obtido: " + obtido);
-    }
-
-    /**
-     * Executa uma ação e verifica que lança a exceção esperada.
-     * Se não lançar nada, ou lançar outra exceção, o teste falha.
-     * @param descricao descrição do teste
-     * @param esperada classe da exceção esperada
-     * @param acao código a executar (escrito como () -> ...)
-     */
-    private static void verificarExcecao(String descricao, Class<? extends Exception> esperada, Runnable acao) {
-        String obtido = "nenhuma exceção";
-        try {
-            acao.run();
-        } catch (Exception e) {
-            obtido = e.getClass().getSimpleName();
-        }
-        verificar(descricao, esperada.getSimpleName(), obtido);
-    }
 
     // ------------------------------------------------------------------ SALAS
 
     /** Testa a criação de salas e as validações do construtor. */
     public static void testesCriacaoSala() {
-        System.out.println("\n== Sala: criação e validações ==");
+        titulo("\n== Sala: criação e validações ==");
         Sala segura = new Sala(10, "ZONA-SEG-01", TipoZona.CORREDOR, 2, 25.0, DATA);
         verificar("id", 10, segura.getId());
         verificar("nome", "ZONA-SEG-01", segura.getNome());
@@ -90,7 +61,7 @@ public class TestSalaEstacao {
 
     /** Testa a gestão das listas de robôs e artefactos da sala. */
     public static void testesListasSala() {
-        System.out.println("\n== Sala: listas de robôs e artefactos ==");
+        titulo("\n== Sala: listas de robôs e artefactos ==");
         Sala sala = new Sala(30, "LAB-30", TipoZona.LABORATORIO, 3, 10.0, DATA);
 
         // O construtor do Robo já o coloca na sala
@@ -128,7 +99,7 @@ public class TestSalaEstacao {
 
     /** Testa o movimento de um robô entre duas salas. */
     public static void testesMovimento() {
-        System.out.println("\n== Robo.mover entre salas ==");
+        titulo("\n== Robo.mover entre salas ==");
         Sala origem = new Sala(40, "ORIGEM", TipoZona.CORREDOR, 1, 5.0, DATA);
         Sala destino = new Sala(41, "DESTINO", TipoZona.CORREDOR, 1, 5.0, DATA);
         Robo r = new RoboExplorador(40, "Mover-40", "MK-1", 90, DATA, origem, 100.0, 10.0);
@@ -145,7 +116,7 @@ public class TestSalaEstacao {
 
     /** Testa equals, hashCode e toString (a igualdade é pelo id e pela classe). */
     public static void testesEqualsSala() {
-        System.out.println("\n== Sala/Estação: equals, hashCode, toString ==");
+        titulo("\n== Sala/Estação: equals, hashCode, toString ==");
         Sala a = new Sala(50, "A", TipoZona.CORREDOR, 1, 10.0, DATA);
         Sala mesmoId = new Sala(50, "OUTRO-NOME", TipoZona.REATOR, 9, 99.0, DATA);
         Sala outroId = new Sala(51, "A", TipoZona.CORREDOR, 1, 10.0, DATA);
@@ -167,7 +138,7 @@ public class TestSalaEstacao {
 
     /** Testa a criação de estações e o facto de uma estação ser uma Sala. */
     public static void testesCriacaoEstacao() {
-        System.out.println("\n== Estação: criação e validações ==");
+        titulo("\n== Estação: criação e validações ==");
         EstacaoManutencao rep =
                 new EstacaoManutencao(1, "Estação Alfa", TipoZona.LABORATORIO, 3, 20.0, DATA, TipoServico.REPARACAO);
         verificar("id", 1, rep.getId());
@@ -199,7 +170,7 @@ public class TestSalaEstacao {
 
     /** Testa o atendimento: reparação, carga e os casos em que não há nada a fazer. */
     public static void testesAtendimento() {
-        System.out.println("\n== Estação: atender robôs ==");
+        titulo("\n== Estação: atender robôs ==");
         EstacaoManutencao rep =
                 new EstacaoManutencao(1, "Estação Alfa", TipoZona.LABORATORIO, 3, 20.0, DATA, TipoServico.REPARACAO);
         EstacaoManutencao carga =
@@ -248,12 +219,13 @@ public class TestSalaEstacao {
     }
 
     public static void main(String[] args) {
+        iniciar();
         testesCriacaoSala();
         testesListasSala();
         testesMovimento();
         testesEqualsSala();
         testesCriacaoEstacao();
         testesAtendimento();
-        System.out.println("\n=== Total de falhas: " + falhas + " ===");
+        resumo("Teste de salas");
     }
 }

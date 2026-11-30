@@ -26,7 +26,6 @@ public class Sala extends Entidade {
 
   private List<Artefacto> artefactos;
 
-  private List<EstacaoManutencao> estacoes;
 
   /**
    * Cria uma sala e inicializa as suas listas de gestão.
@@ -63,7 +62,6 @@ public class Sala extends Entidade {
     this.robos = new ArrayList<>();
     this.eventos = new ArrayList<>();
     this.artefactos = new ArrayList<>();
-    this.estacoes = new ArrayList<>();
   }
 
 
@@ -129,25 +127,6 @@ public class Sala extends Entidade {
     this.artefactos.remove(a);
   }
 
-  // Estações de Manutenção
-  /**
-   * Adiciona uma estação de manutenção à sala, se não for nula e ainda não
-   * estiver presente.
-   * @param e estação de manutenção a adicionar
-   */
-  public void adicionarEstacao(EstacaoManutencao e) {
-    if (e != null && !this.estacoes.contains(e)) {
-      this.estacoes.add(e);
-    }
-  }
-
-  /**
-   * Remove uma estação de manutenção da sala.
-   * @param e estação de manutenção a remover
-   */
-  public void removerEstacao(EstacaoManutencao e) {
-    this.estacoes.remove(e);
-  }
 
   // Registos de Eventos (Um registo histórico é para manter logo nao faz sentido remover eventos)
   /**
@@ -248,14 +227,6 @@ public class Sala extends Entidade {
    */
   public List<Artefacto> getArtefactos() {
     return new ArrayList<>(this.artefactos);
-  }
-
-  /**
-   * Obtém uma cópia da lista de estações de manutenção associadas à sala.
-   * @return cópia da lista de estações de manutenção
-   */
-  public List<EstacaoManutencao> getEstacoes() {
-    return new ArrayList<>(this.estacoes);
   }
 
   // EQUALS, HASHCODE & TOSTRING

@@ -1,14 +1,8 @@
 package edu.ufp.inf.projlabyrinth.database;
 
 
-import edu.ufp.inf.projlabyrinth.entidades.Artefacto;
-import edu.ufp.inf.projlabyrinth.entidades.EstacaoManutencao;
-import edu.ufp.inf.projlabyrinth.entidades.Sala;
-import edu.ufp.inf.projlabyrinth.entidades.TipoServico;
-import edu.ufp.inf.projlabyrinth.entidades.TipoZona;
+import edu.ufp.inf.projlabyrinth.entidades.*;
 import edu.ufp.inf.projlabyrinth.registo.RegistoEvento;
-import edu.ufp.inf.projlabyrinth.entidades.EstadoRobo;
-import edu.ufp.inf.projlabyrinth.entidades.Robo;
 import edu.princeton.cs.algs4.SeparateChainingHashST;
 
 import java.time.LocalDate;
@@ -24,10 +18,8 @@ public class BaseDadosGestao implements DBGestaoPesquisasI, DBGestaoEntidadesI {
   private final SeparateChainingHashST<Integer, RegistoEvento> registos = new SeparateChainingHashST<>();
   //PEDRO: acrescenta aqui as tabelas faltantes
 
-  private void verificarId(int id){
-    if (id <= 0 || id >= salas.size()) {
-      throw new IllegalArgumentException("Id nulo, entidade invalida!");
-    }
+  private void verificarId(int id) {
+    if (id < 0) throw new IllegalArgumentException("Id nulo, entidade invalida!");
   }
   //Sala
   @Override
@@ -65,6 +57,7 @@ public class BaseDadosGestao implements DBGestaoPesquisasI, DBGestaoEntidadesI {
   @Override
   public boolean editarSala(int id, int nivelSeguranca, Double indicePerigo){
     verificarId(id);
+
     return true;
   }
 
@@ -318,27 +311,41 @@ public class BaseDadosGestao implements DBGestaoPesquisasI, DBGestaoEntidadesI {
 
   @Override
   public boolean inserirArtefacto(Artefacto artefacto) {
-    return false;
+    if (artefacto == null) throw new IllegalArgumentException("Artefacto nulo");
+    if (artefactos.contains(artefacto.getId())) return false;
+    artefactos.put(artefacto.getId(), artefacto);
+    return true;
   }
 
   @Override
   public Artefacto removerArtefacto(int id) {
-    return null;
+    verificarId(id);
+    Artefacto a = artefactos.get(id);
+    if (a != null) artefactos.delete(id);
+    return a;
   }
 
   @Override
-  public boolean editarArtefacto(int id, String descicao, double peso) {
-    return false;
+  public boolean editarArtefacto(int id, String descricao, double peso) {
+    verificarId(id);
+    Artefacto a = artefactos.get(id);
+    if (a == null) return false;
+    a.setDescricao(descricao);
+    a.setPeso(peso);
+    return true;
   }
 
   @Override
   public Artefacto obterArtefacto(int id) {
-    return null;
+    verificarId(id);
+    return artefactos.get(id);
   }
 
   @Override
   public List<Artefacto> listarArtefactos() {
-    return List.of();
+    List<Artefacto> lista = new ArrayList<>();
+    for (int id : artefactos.keys()) lista.add(artefactos.get(id));
+    return lista;
   }
 
 }

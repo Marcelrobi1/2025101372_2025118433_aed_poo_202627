@@ -1,24 +1,13 @@
-package edu.ufp.inf.projlabyrinth.entidades;
+package edu.ufp.inf.projlabyrinth.teste;
 
+
+import edu.ufp.inf.projlabyrinth.entidades.*;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.Objects;
+import static edu.ufp.inf.projlabyrinth.teste.TestUtil.*;
 
 public class TestRobos {
-
-    /**Função auxiliar
-     * @param descricao do test a executar
-     * @param esperado resultado esperado após da execução
-     * @param obtido resultado obtido após da execução
-     * A função compara os resultados obtidos, se for true imprime OK e se for false imprime Falhou
-     * em qualquer dos casos imprime a descrição, o resutado obtido e esperado*/
-
-    private static void verificar(String descricao, Object esperado, Object obtido) {
-        boolean ok = Objects.equals(esperado, obtido);
-        System.out.println((ok ? "[OK]     " : "[FALHOU] ") + descricao
-                + " | esperado: " + esperado + " | obtido: " + obtido);
-    }
 
     /**Funçao para testar Robo transporte
      * O Robo tenta transportar um artefacto da inferior a sua capacidade de carga: true
@@ -29,7 +18,7 @@ public class TestRobos {
      * Tenta transportar um artefacto null, captura a exceção e imprime-a
      * imprime a descrição do Robo Transportador*/
     public static void testRoboTransporte() {
-        System.out.println("== RoboTransporte ==");
+        titulo("== RoboTransporte ==");
         Sala s1 = new Sala(1, "COR-1", TipoZona.CORREDOR, 5, 3, LocalDate.of(2026, 11, 1));
         Sala s2 = new Sala(2, "LAB-1", TipoZona.LABORATORIO, 4, 2, LocalDate.of(2026, 11, 1));
         RoboTransporte t = new RoboTransporte(3, "Transporte", "z1000", 80,
@@ -75,7 +64,7 @@ public class TestRobos {
      * verificamos se a bateria do robo forte diminuiu logo de se mover de sala
      * imprime a descrição do robo explorador*/
     public static void testRoboExplorador() {
-        System.out.println("== RoboExplorador ==");
+        titulo("== RoboExplorador ==");
         Sala s1 = new Sala(1, "COR-1", TipoZona.CORREDOR, 5, 3, LocalDate.of(2026, 11, 1));
         Sala s2 = new Sala(2, "LAB-1", TipoZona.LABORATORIO, 4, 2, LocalDate.of(2026, 11, 1));
         RoboExplorador fraco = new RoboExplorador(1, "Fraco", "z1000", 3, LocalDate.of(2026, 10, 1), s1, 6, 4);
@@ -87,18 +76,20 @@ public class TestRobos {
         } catch (IllegalArgumentException e) {
             verificar("bateria 3 não pode explorar", "IllegalArgumentException", "IllegalArgumentException");
         }
-        verificar("o robô fraco continua na sala S1", "S1", fraco.getSala().getId());
+        verificar("o robô fraco continua na sala S1", 1, fraco.getSala().getId());
 
         forte.explorar(s2);
 
-        verificar("o robô forte chegou à sala S2", "S2", forte.getSala().getId());
+        verificar("o robô forte chegou à sala S2", 2, forte.getSala().getId());
         verificar("a bateria desceu 5", 45.0, forte.getBateria());
     }
 
     /**Função Main onde se executan os testes dos robos*/
     public static void main(String[] args) {
+        iniciar();
         testRoboExplorador();
         System.out.println("\n");
         testRoboTransporte();
+        resumo("Testes de Robos");
     }
 }

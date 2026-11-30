@@ -1,4 +1,4 @@
-package edu.ufp.inf.projlabyrinth.labirinto;
+package edu.ufp.inf.projlabyrinth.teste;
 
 import edu.princeton.cs.algs4.DijkstraSP;
 import edu.princeton.cs.algs4.DirectedEdge;
@@ -6,6 +6,10 @@ import edu.ufp.inf.projlabyrinth.entidades.EstacaoManutencao;
 import edu.ufp.inf.projlabyrinth.entidades.Sala;
 import edu.ufp.inf.projlabyrinth.entidades.TipoServico;
 import edu.ufp.inf.projlabyrinth.entidades.TipoZona;
+import edu.ufp.inf.projlabyrinth.labirinto.Labirinto;
+import edu.ufp.inf.projlabyrinth.labirinto.Ramo;
+import edu.ufp.inf.projlabyrinth.labirinto.TipoPeso;
+import static edu.ufp.inf.projlabyrinth.teste.TestUtil.*;
 
 import java.time.LocalDate;
 import java.util.Objects;
@@ -23,35 +27,7 @@ import java.util.Objects;
 public class TestLabirinto {
 
     private static final LocalDate DATA = LocalDate.of(2026, 11, 1);
-    private static final double DELTA = 1e-9;
-    private static int falhas = 0;
 
-    /** Compara esperado com obtido e imprime [OK] ou [FALHOU]. */
-    private static void verificar(String descricao, Object esperado, Object obtido) {
-        boolean ok = Objects.equals(esperado, obtido);
-        if (!ok) falhas++;
-        System.out.println((ok ? "[OK]     " : "[FALHOU] ") + descricao
-                + " | esperado: " + esperado + " | obtido: " + obtido);
-    }
-
-    /** Compara doubles com tolerância (doubles nunca se comparam com == ou equals). */
-    private static void verificarDouble(String descricao, double esperado, double obtido) {
-        boolean ok = Math.abs(esperado - obtido) < DELTA;
-        if (!ok) falhas++;
-        System.out.println((ok ? "[OK]     " : "[FALHOU] ") + descricao
-                + " | esperado: " + esperado + " | obtido: " + obtido);
-    }
-
-    /** Verifica que a ação lança a exceção esperada (falha se não lançar nada). */
-    private static void verificarExcecao(String descricao, Class<? extends Exception> esperada, Runnable acao) {
-        String obtido = "nenhuma exceção";
-        try {
-            acao.run();
-        } catch (Exception e) {
-            obtido = e.getClass().getSimpleName();
-        }
-        verificar(descricao, esperada.getSimpleName(), obtido);
-    }
 
     /** Converte o caminho de um DijkstraSP numa String como "0->1, 1->2". */
     private static String caminho(DijkstraSP sp, int destino) {
@@ -87,7 +63,7 @@ public class TestLabirinto {
 
     /** Testa o registo de salas: limites, duplicados, nulos e consulta por id. */
     public static void testesSalas() {
-        System.out.println("\n== Labirinto: registo de salas ==");
+        titulo("\n== Labirinto: registo de salas ==");
         Labirinto lab = new Labirinto(3);
         verificar("número de vértices", 3, lab.getEWD().V());
         verificar("começa sem ramos", 0, lab.getEWD().E());
@@ -113,7 +89,7 @@ public class TestLabirinto {
 
     /** Testa as validações de adicionarRamo: nenhuma tentativa falhada pode deixar um ramo no grafo. */
     public static void testesValidacaoRamos() {
-        System.out.println("\n== Labirinto: validações de adicionarRamo ==");
+        titulo("\n== Labirinto: validações de adicionarRamo ==");
         Labirinto lab = new Labirinto(3);
         Sala s0 = sala(0);
         Sala s1 = sala(1);
@@ -143,7 +119,7 @@ public class TestLabirinto {
 
     /** Testa a estrutura do grafo: número de ramos, adjacências e direção. */
     public static void testesEstrutura() {
-        System.out.println("\n== Labirinto: estrutura do grafo ==");
+        titulo("\n== Labirinto: estrutura do grafo ==");
         Labirinto lab = criarLabirintoExemplo();
         verificar("número de ramos", 3, lab.getEWD().E());
 
@@ -162,7 +138,7 @@ public class TestLabirinto {
 
     /** Testa o peso seleccionado: o mesmo grafo dá caminhos diferentes consoante o peso. */
     public static void testesPesos() {
-        System.out.println("\n== Labirinto: Dijkstra com DISTANCIA e TEMPO ==");
+        titulo("\n== Labirinto: Dijkstra com DISTANCIA e TEMPO ==");
         Labirinto lab = criarLabirintoExemplo();
 
         // Peso DISTANCIA (por omissão)
@@ -196,7 +172,7 @@ public class TestLabirinto {
 
     /** Testa o Ramo isolado: getters, weight() e toString. */
     public static void testesRamo() {
-        System.out.println("\n== Ramo ==");
+        titulo("\n== Ramo ==");
         Labirinto lab = new Labirinto(2);
         Sala a = sala(0);
         Sala b = sala(1);
@@ -217,11 +193,12 @@ public class TestLabirinto {
     }
 
     public static void main(String[] args) {
+        iniciar();
         testesSalas();
         testesValidacaoRamos();
         testesEstrutura();
         testesPesos();
         testesRamo();
-        System.out.println("\n=== Total de falhas: " + falhas + " ===");
+        resumo("Teste de Labirinto");
     }
 }

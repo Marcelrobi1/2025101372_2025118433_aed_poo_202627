@@ -15,6 +15,7 @@ public abstract class Entidade {
     public String getNome() { return nome; }
 
     public void setNome(String nome) {
+        if (nome == null ||  nome.isBlank()) throw new IllegalArgumentException("O nome não pode ser vazio ou nulo");
         this.nome = nome;
     }
 
