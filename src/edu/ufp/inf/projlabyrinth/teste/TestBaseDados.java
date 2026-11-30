@@ -11,7 +11,7 @@ import java.util.Objects;
 
 public class TestBaseDados {
 
-    static Sala s = new Sala(0, "S0", TipoZona.CORREDOR, 1, 1.0, LocalDate.now());
+    static Sala s = new Sala(0, "S0", TipoZona.ARMAZEM, 1, 1.0, LocalDate.now());
     static Robo r1 = new RoboExplorador(1, "R1", "RX1", 100, LocalDate.now(), s, 5.0, 4);
     static Robo r2 = new RoboTransporte(2,"r2", "RT1", 40, LocalDate.now(), s, 20, 10);
     static Robo r3 = new RoboExplorador(3, "R3", "RX1", 80, LocalDate.now(), s, 5.0, 4);

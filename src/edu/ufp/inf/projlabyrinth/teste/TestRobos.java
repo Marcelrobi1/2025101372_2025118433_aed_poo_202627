@@ -19,7 +19,7 @@ public class TestRobos {
      * imprime a descrição do Robo Transportador*/
     public static void testRoboTransporte() {
         titulo("== RoboTransporte ==");
-        Sala s1 = new Sala(1, "COR-1", TipoZona.CORREDOR, 5, 3, LocalDate.of(2026, 11, 1));
+        Sala s1 = new Sala(1, "COR-1", TipoZona.ARMAZEM, 5, 3, LocalDate.of(2026, 11, 1));
         Sala s2 = new Sala(2, "LAB-1", TipoZona.LABORATORIO, 4, 2, LocalDate.of(2026, 11, 1));
         RoboTransporte t = new RoboTransporte(3, "Transporte", "z1000", 80,
                 LocalDate.of(2026, 10, 1), s1, 10, 0);
@@ -65,7 +65,7 @@ public class TestRobos {
      * imprime a descrição do robo explorador*/
     public static void testRoboExplorador() {
         titulo("== RoboExplorador ==");
-        Sala s1 = new Sala(1, "COR-1", TipoZona.CORREDOR, 5, 3, LocalDate.of(2026, 11, 1));
+        Sala s1 = new Sala(1, "COR-1", TipoZona.ARMAZEM, 5, 3, LocalDate.of(2026, 11, 1));
         Sala s2 = new Sala(2, "LAB-1", TipoZona.LABORATORIO, 4, 2, LocalDate.of(2026, 11, 1));
         RoboExplorador fraco = new RoboExplorador(1, "Fraco", "z1000", 3, LocalDate.of(2026, 10, 1), s1, 6, 4);
         RoboExplorador forte = new RoboExplorador(2, "Forte", "z1000", 50, LocalDate.of(2026, 10, 1), s1, 6, 4);

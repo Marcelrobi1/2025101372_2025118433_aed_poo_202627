@@ -41,7 +41,7 @@ public class TestLabirinto {
     }
 
     private static Sala sala(int id) {
-        return new Sala(id, "SALA-" + id, TipoZona.CORREDOR, 1, 10.0, DATA);
+        return new Sala(id, "SALA-" + id, TipoZona.ARMAZEM, 1, 10.0, DATA);
     }
 
     /** Constrói o grafo do exemplo: salas 0 e 2, estação 1. */

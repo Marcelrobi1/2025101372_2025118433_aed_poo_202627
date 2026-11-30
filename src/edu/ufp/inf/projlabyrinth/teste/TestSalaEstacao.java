@@ -18,10 +18,10 @@ public class TestSalaEstacao {
     /** Testa a criação de salas e as validações do construtor. */
     public static void testesCriacaoSala() {
         titulo("\n== Sala: criação e validações ==");
-        Sala segura = new Sala(10, "ZONA-SEG-01", TipoZona.CORREDOR, 2, 25.0, DATA);
+        Sala segura = new Sala(10, "ZONA-SEG-01", TipoZona.ARMAZEM, 2, 25.0, DATA);
         verificar("id", 10, segura.getId());
         verificar("nome", "ZONA-SEG-01", segura.getNome());
-        verificar("tipoZona", TipoZona.CORREDOR, segura.getTipoZona());
+        verificar("tipoZona", TipoZona.ARMAZEM, segura.getTipoZona());
         verificar("nivelSeguranca", 2, segura.getNivelSeguranca());
         verificar("indicePerigo", 25.0, segura.getIndicePerigo());
         verificar("dataDeteccao", DATA, segura.getDataDeteccao());
@@ -40,19 +40,19 @@ public class TestSalaEstacao {
 
         // Dados inválidos: todos têm de lançar IllegalArgumentException
         verificarExcecao("id negativo", IllegalArgumentException.class,
-                () -> new Sala(-5, "COD-1", TipoZona.CORREDOR, 1, 10.0, DATA));
+                () -> new Sala(-5, "COD-1", TipoZona.ARMAZEM, 1, 10.0, DATA));
         verificarExcecao("nome nulo", IllegalArgumentException.class,
-                () -> new Sala(20, null, TipoZona.CORREDOR, 1, 10.0, DATA));
+                () -> new Sala(20, null, TipoZona.ARMAZEM, 1, 10.0, DATA));
         verificarExcecao("nome vazio", IllegalArgumentException.class,
-                () -> new Sala(21, "   ", TipoZona.CORREDOR, 1, 10.0, DATA));
+                () -> new Sala(21, "   ", TipoZona.ARMAZEM, 1, 10.0, DATA));
         verificarExcecao("tipoZona nulo", IllegalArgumentException.class,
                 () -> new Sala(22, "COD-2", null, 1, 10.0, DATA));
         verificarExcecao("segurança negativa", IllegalArgumentException.class,
-                () -> new Sala(23, "COD-3", TipoZona.CORREDOR, -1, 10.0, DATA));
+                () -> new Sala(23, "COD-3", TipoZona.ARMAZEM, -1, 10.0, DATA));
         verificarExcecao("perigo negativo", IllegalArgumentException.class,
-                () -> new Sala(24, "COD-4", TipoZona.CORREDOR, 1, -5.0, DATA));
+                () -> new Sala(24, "COD-4", TipoZona.ARMAZEM, 1, -5.0, DATA));
         verificarExcecao("data nula", IllegalArgumentException.class,
-                () -> new Sala(25, "COD-5", TipoZona.CORREDOR, 1, 10.0, null));
+                () -> new Sala(25, "COD-5", TipoZona.ARMAZEM, 1, 10.0, null));
 
         // Segurança = 0 e perigo = 0 são valores válidos (limite)
         Sala zero = new Sala(26, "ZERO", TipoZona.ARMAZEM, 0, 0.0, DATA);
@@ -100,8 +100,8 @@ public class TestSalaEstacao {
     /** Testa o movimento de um robô entre duas salas. */
     public static void testesMovimento() {
         titulo("\n== Robo.mover entre salas ==");
-        Sala origem = new Sala(40, "ORIGEM", TipoZona.CORREDOR, 1, 5.0, DATA);
-        Sala destino = new Sala(41, "DESTINO", TipoZona.CORREDOR, 1, 5.0, DATA);
+        Sala origem = new Sala(40, "ORIGEM", TipoZona.ARMAZEM, 1, 5.0, DATA);
+        Sala destino = new Sala(41, "DESTINO", TipoZona.ARMAZEM, 1, 5.0, DATA);
         Robo r = new RoboExplorador(40, "Mover-40", "MK-1", 90, DATA, origem, 100.0, 10.0);
 
         r.mover(destino);
@@ -117,9 +117,9 @@ public class TestSalaEstacao {
     /** Testa equals, hashCode e toString (a igualdade é pelo id e pela classe). */
     public static void testesEqualsSala() {
         titulo("\n== Sala/Estação: equals, hashCode, toString ==");
-        Sala a = new Sala(50, "A", TipoZona.CORREDOR, 1, 10.0, DATA);
+        Sala a = new Sala(50, "A", TipoZona.ARMAZEM, 1, 10.0, DATA);
         Sala mesmoId = new Sala(50, "OUTRO-NOME", TipoZona.REATOR, 9, 99.0, DATA);
-        Sala outroId = new Sala(51, "A", TipoZona.CORREDOR, 1, 10.0, DATA);
+        Sala outroId = new Sala(51, "A", TipoZona.ARMAZEM, 1, 10.0, DATA);
         EstacaoManutencao estacaoMesmoId =
                 new EstacaoManutencao(50, "E", TipoZona.LABORATORIO, 1, 1.0, DATA, TipoServico.CARGA);
 
@@ -152,15 +152,15 @@ public class TestSalaEstacao {
         verificar("estação vista como Sala mantém o id", 1, comoSala.getId());
 
         verificarExcecao("id negativo", IllegalArgumentException.class,
-                () -> new EstacaoManutencao(-2, "X", TipoZona.CORREDOR, 1, 1.0, DATA, TipoServico.CARGA));
+                () -> new EstacaoManutencao(-2, "X", TipoZona.ARMAZEM, 1, 1.0, DATA, TipoServico.CARGA));
         verificarExcecao("tipoServico nulo", IllegalArgumentException.class,
-                () -> new EstacaoManutencao(3, "X", TipoZona.CORREDOR, 1, 1.0, DATA, null));
+                () -> new EstacaoManutencao(3, "X", TipoZona.ARMAZEM, 1, 1.0, DATA, null));
         verificarExcecao("nome vazio", IllegalArgumentException.class,
-                () -> new EstacaoManutencao(4, "", TipoZona.CORREDOR, 1, 1.0, DATA, TipoServico.CARGA));
+                () -> new EstacaoManutencao(4, "", TipoZona.ARMAZEM, 1, 1.0, DATA, TipoServico.CARGA));
         verificarExcecao("tipoZona nulo", IllegalArgumentException.class,
                 () -> new EstacaoManutencao(5, "X", null, 1, 1.0, DATA, TipoServico.CARGA));
         verificarExcecao("data nula", IllegalArgumentException.class,
-                () -> new EstacaoManutencao(6, "X", TipoZona.CORREDOR, 1, 1.0, null, TipoServico.CARGA));
+                () -> new EstacaoManutencao(6, "X", TipoZona.ARMAZEM, 1, 1.0, null, TipoServico.CARGA));
 
         rep.setTipoServico(TipoServico.CARGA);
         verificar("setTipoServico", TipoServico.CARGA, rep.getTipoServico());
@@ -209,7 +209,7 @@ public class TestSalaEstacao {
         // Erros
         verificarExcecao("atender robô nulo", IllegalArgumentException.class, () -> rep.atender(null));
 
-        Sala outra = new Sala(60, "OUTRA", TipoZona.CORREDOR, 1, 1.0, DATA);
+        Sala outra = new Sala(60, "OUTRA", TipoZona.ARMAZEM, 1, 1.0, DATA);
         Robo foraDaEstacao = new RoboExplorador(5, "Scout-5", "MK-1", 50, DATA, outra, 100.0, 15.0);
         verificarExcecao("robô noutra sala", IllegalStateException.class, () -> rep.atender(foraDaEstacao));
 
