@@ -1,9 +1,6 @@
 package edu.ufp.inf.projlabyrinth.database;
 
-import edu.ufp.inf.projlabyrinth.entidades.Artefacto;
-import edu.ufp.inf.projlabyrinth.entidades.EstacaoManutencao;
-import edu.ufp.inf.projlabyrinth.entidades.Sala;
-import edu.ufp.inf.projlabyrinth.entidades.Robo;
+import edu.ufp.inf.projlabyrinth.entidades.*;
 
 import java.util.List;
 
@@ -21,7 +18,7 @@ public interface DBGestaoEntidadesI {
     //Artefactos
     boolean inserirArtefacto(Artefacto artefacto);
     Artefacto removerArtefacto(int id);
-    boolean editarArtefacto(int id, String descicao, double peso );
+    boolean editarArtefacto(int id, String decricao, double peso );
     Artefacto obterArtefacto(int id);
     List<Artefacto> listarArtefactos();
 
@@ -31,16 +28,15 @@ public interface DBGestaoEntidadesI {
     boolean editarSala(int id, int nivelSeguranca, double indicePerigo);
     Sala obterSala(int id);
 
-    boolean editarSala(int id, int nivelSeguranca, Double indicePerigo);
 
     List<Sala> listarSalas();
 
     //Estações
     boolean inserirEstacao(EstacaoManutencao estacaoManutencao);
     EstacaoManutencao removerEstacao(int id);
-    boolean editarEstacao(int id, String nome, String tipoServico);
+    boolean editarEstacao(int id, String nome, TipoServico tipoServico);
     EstacaoManutencao obterEstacao(int id);
-    List<EstacaoManutencao> listarEstacao();
+    List<EstacaoManutencao> listarEstacoes();
 
 
 

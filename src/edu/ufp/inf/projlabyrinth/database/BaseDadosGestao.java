@@ -51,7 +51,7 @@ public class BaseDadosGestao implements DBGestaoPesquisasI, DBGestaoEntidadesI {
 
   /**POR DEFINIR*/
   @Override
-  public boolean editarSala(int id, int nivelSeguranca, Double indicePerigo){
+  public boolean editarSala(int id, int nivelSeguranca, double indicePerigo){
     verificarId(id);
 
     return true;
@@ -91,10 +91,7 @@ public class BaseDadosGestao implements DBGestaoPesquisasI, DBGestaoEntidadesI {
     return estacaoManutencao;
   }
 
-  @Override
-  public boolean editarEstacao(int id, String nome, String tipoServico) {
-    return false;
-  }
+
 
   @Override
   public List<Robo> pesquisarRobos(String tipo, double bateriaMin, double bateriaMax) {
@@ -189,8 +186,8 @@ public class BaseDadosGestao implements DBGestaoPesquisasI, DBGestaoEntidadesI {
     }
     return resultado;
   }
-
-  boolean editarEstacao(int id, String nome, TipoServico tipoServico){
+  @Override
+  public boolean editarEstacao(int id, String nome, TipoServico tipoServico){
     verificarId(id);
     if (!estacoes.contains(id)) {return false;}
 
@@ -214,7 +211,7 @@ public class BaseDadosGestao implements DBGestaoPesquisasI, DBGestaoEntidadesI {
     estacoes.put(id, estacaoManutencao);
     return true;
   }
-
+  @Override
   public List<EstacaoManutencao> listarEstacoes() {
     List<EstacaoManutencao> listaEstacoes = new ArrayList<>();
     for (int id : estacoes.keys()) {
