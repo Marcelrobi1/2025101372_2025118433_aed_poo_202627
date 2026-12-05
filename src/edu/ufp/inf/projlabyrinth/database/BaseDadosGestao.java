@@ -48,10 +48,6 @@ public class BaseDadosGestao implements DBGestaoPesquisasI, DBGestaoEntidadesI {
     return sala;
   }
 
-  @Override
-  public boolean editarSala(int id, int nivelSeguranca, double indicePerigo) {
-    return false;
-  }
 
   /**POR DEFINIR*/
   @Override
@@ -85,10 +81,6 @@ public class BaseDadosGestao implements DBGestaoPesquisasI, DBGestaoEntidadesI {
     return null;
   }
 
-  @Override
-  public List<EstacaoManutencao> listarEstacao() {
-    return List.of();
-  }
 
   @Override
   public EstacaoManutencao removerEstacao(int id) {

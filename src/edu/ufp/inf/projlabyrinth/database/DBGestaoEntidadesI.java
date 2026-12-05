@@ -7,7 +7,7 @@ import edu.ufp.inf.projlabyrinth.entidades.Robo;
 
 import java.util.List;
 
-/**Interface DB gestao de entidades
+/**Interface DB gestão de entidades
  * Define os metodos abstratos para inserir remove, editar obter e Listar
  * Robos, Artefactos, Salas e estações*/
 public interface DBGestaoEntidadesI {
