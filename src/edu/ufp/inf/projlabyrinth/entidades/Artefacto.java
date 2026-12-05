@@ -35,13 +35,18 @@ public abstract class Artefacto extends Entidade {
    * @param dataDescoberta     the data descoberta
    */
   public Artefacto(int id, String descricao, double peso, double valorCientifico, int impactoOperacional, LocalDateTime dataDescoberta) {
-    super(id, descricao);
+
     if (peso <= 0) {
       throw new IllegalArgumentException("Peso não pode ser inferior ou igual a 0");
     }
     if (valorCientifico <= 0) {
       throw new IllegalArgumentException("Valor cientifico não pode ser inferior ou igual a 0");
     }
+    if (dataDescoberta == null) {
+      throw new IllegalArgumentException("A data de descoberta não pode ser nula");
+      }
+
+    super(id, descricao);
     this.descricao = descricao;
     this.peso = peso;
     this.valorCientifico = valorCientifico;
@@ -96,6 +101,7 @@ public abstract class Artefacto extends Entidade {
    * @param descricao descrição do Artefacto
    */
   public void setDescricao(String descricao) {
+    setNome(descricao);
     this.descricao = descricao;
   }
 
@@ -104,6 +110,7 @@ public abstract class Artefacto extends Entidade {
    * @param peso do artefacto
    */
   public void setPeso(double peso) {
+    if (peso <= 0) throw  new IllegalArgumentException("Peso não pode ser inferior ou igual a 0");
     this.peso = peso;
   }
 
@@ -112,6 +119,7 @@ public abstract class Artefacto extends Entidade {
    * @param valorCientifico do artefacto
    */
   public void setValorCientifico(double valorCientifico) {
+    if (valorCientifico <= 0) throw new IllegalArgumentException("Valor cientifico não pode ser inferior ou igual a 0");
     this.valorCientifico = valorCientifico;
   }
 
@@ -144,12 +152,12 @@ public abstract class Artefacto extends Entidade {
 
 
   /**
-   * Função astrata, cada artefacto tem um tipo de risco diferente @return  the double
+   * Função abstrata, cada artefacto tem um tipo de risco diferente @return  risco calculado (Double)
    */
   public abstract double calcularRisco();
 
   /**
-   * Função astrata, cada artefacto tem uma descrição unica @return  the string
+   * Função abstrata, cada artefacto tem uma descrição unica @return descrição (String)
    */
   public abstract String descrever();
 
