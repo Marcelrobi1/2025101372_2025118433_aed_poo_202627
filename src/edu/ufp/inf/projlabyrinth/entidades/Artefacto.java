@@ -137,18 +137,6 @@ public abstract class Artefacto extends Entidade {
   public String toString() {
     return descrever();
   }
-  //Equals e Hashcode
-  @Override
-  public boolean equals(Object o) {
-    if (o == null || getClass() != o.getClass()) return false;
-    Artefacto artefacto = (Artefacto) o;
-    return Objects.equals(this.getId(), artefacto.getId());
-  }
-
-  @Override
-  public int hashCode() {
-    return this.hashCode();
-  }
 
 
   /**

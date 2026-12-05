@@ -31,15 +31,19 @@ public abstract class Robo extends Entidade {
    *
    * @param id            identificador do Robo, não pode ser negativo
    * @param nome          nome do Robo
-   * @param modelo        modelo de Robo
-   * @param versaoSistema Versão de robo
+   * @param modelo        modelo do Robo
+   * @param bateria       Bateria do Robo
+   * @param versaoSistema Versão do robo
    * @param sala          asginada ao Robo
+   * @throws IllegalArgumentException se a bateria for inferior a zero ou maior a zero
+   *                                  se a sala for null
+   *                                  se Ja existe um Robo som esse id na sala
    */
   public Robo(int id, String nome, String modelo,int bateria, LocalDate versaoSistema, Sala sala) {
     if (bateria < 0 || bateria > 100) throw new IllegalArgumentException("bateria invalido");
     if (sala == null) throw new IllegalArgumentException("sala invalido");
     if (sala.getRobos().stream().anyMatch(r -> r.getId() == id)) {
-      throw new IllegalArgumentException("Id ");
+      throw new IllegalArgumentException("Já existe um robô com esse id nesta sala");
     }
     super(id, nome);
     this.modelo = modelo;
@@ -48,10 +52,7 @@ public abstract class Robo extends Entidade {
     this.versaoSistema = versaoSistema;
     this.sala = sala;
 
-    /** Condição: Se a sala não for nula então adicionar este robo à sala */
-    if (sala != null) {
-      sala.adicionarRobo(this);
-    }
+    sala.adicionarRobo(this);
   }
 
   /*GETTERS da clase Robo*/
@@ -131,6 +132,7 @@ public abstract class Robo extends Entidade {
    * @param modelo modelo do Robo
    */
   public void setModelo(String modelo) {
+    if (modelo == null || modelo.isBlank()) throw new IllegalArgumentException("modelo invalido");
     this.modelo = modelo;
   }
 
@@ -232,18 +234,7 @@ public abstract class Robo extends Entidade {
    */
   public abstract String descrever();
 
-  // EQUALS, HASHCODE, ToSTRING
-  @Override
-  public boolean equals(Object o) {
-    if (o == null || getClass() != o.getClass()) return false;
-    Robo robo = (Robo) o;
-    return Objects.equals(this.getId(), robo.getId());
-  }
 
-//  @Override
-//  public int hashCode() {
-//    return Objects.hashCode(id);
-//  }
 
   @Override
   public String toString() {
