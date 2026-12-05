@@ -9,4 +9,8 @@
 /dataSources/
 /dataSources.local.xml
 .idea/
+*.iml
 out/
+
+.DS_Store
+Thumbs.db

@@ -36,7 +36,7 @@ public class TestBaseDados {
         titulo("\n== Editar Robo ==");
         verificar("Editar Robo", true, db.editarRobo(1, "r1.0","RX1.0"));
         verificar("Editar Robo só nome", true, db.editarRobo(1, "r1.0", null));
-        verificar("Editar Robo só modelo", true, true);
+        verificar("Editar Robo só modelo", true, db.editarRobo(1, null, "X"));
 
         /*Remover Robo*/
         titulo("\n== Remover Robo==");
@@ -44,14 +44,10 @@ public class TestBaseDados {
         verificar("Obter Robo removido", null, db.obterRobo(1));
 
         /*Listar Robo*/
-        try {
-            db.inserirRobo(r1);
-            db.inserirRobo(r2);
-            db.inserirRobo(r3);
-        }
-        catch (IllegalArgumentException _) {
+        db.inserirRobo(r1);
+        db.inserirRobo(r2);
+        db.inserirRobo(r3);
 
-        }
         titulo("\n== Listar Robo ==");
         verificar("Listar Robos", 3, db.listarRobos().size());
     }

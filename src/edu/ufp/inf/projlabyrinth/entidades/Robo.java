@@ -36,7 +36,7 @@ public abstract class Robo extends Entidade {
    * @param sala          asginada ao Robo
    */
   public Robo(int id, String nome, String modelo,int bateria, LocalDate versaoSistema, Sala sala) {
-    if (bateria <= 0 || bateria > 100) throw new IllegalArgumentException("bateria invalido");
+    if (bateria < 0 || bateria > 100) throw new IllegalArgumentException("bateria invalido");
     if (sala == null) throw new IllegalArgumentException("sala invalido");
     if (sala.getRobos().stream().anyMatch(r -> r.getId() == id)) {
       throw new IllegalArgumentException("Id ");
