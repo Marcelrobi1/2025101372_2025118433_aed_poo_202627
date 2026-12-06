@@ -21,17 +21,17 @@ public class TestBaseDados {
         Robo r2 = new RoboTransporte(2, "R2", "RT1", 40, LocalDate.now(), s, 20, 10);
         Robo r3 = new RoboExplorador(3, "R3", "RX1", 0, LocalDate.now(), s, 5.0, 4);
 
-        titulo("\nInserir robô");
+        titulo("Inserir robô");
         verificar("inserir robô novo", true, db.inserirRobo(r1));
         verificar("inserir o mesmo id outra vez", false, db.inserirRobo(r1));
         verificarExcecao("inserir null", IllegalArgumentException.class, () -> db.inserirRobo(null));
 
-        titulo("\nObter robô");
+        titulo("Obter robô");
         verificar("obter robô existente", r1, db.obterRobo(1));
         verificar("obter id inexistente", null, db.obterRobo(99));
         verificarExcecao("obter id negativo", IllegalArgumentException.class, () -> db.obterRobo(-1));
 
-        titulo("\nEditar robô");
+        titulo("Editar robô");
         verificar("editar nome e modelo", true, db.editarRobo(1, "R1.0", "RX2"));
         verificar("nome mudou", "R1.0", db.obterRobo(1).getNome());
         verificar("modelo mudou", "RX2", db.obterRobo(1).getModelo());
@@ -42,14 +42,14 @@ public class TestBaseDados {
         verificar("editar id inexistente", false, db.editarRobo(99, "A", "B"));
         verificarExcecao("editar com os dois vazios", IllegalArgumentException.class, () -> db.editarRobo(1, " ", null));
 
-        titulo("\nRemover e arquivar robô");
+        titulo("Remover e arquivar robô");
         verificar("remover devolve o robô", r1, db.removerRobo(1));
         verificar("removido já não se obtém", null, db.obterRobo(1));
         verificar("removido saiu da sala", false, s.contemRobo(r1));
         verificar("removido está no arquivo", true, db.listarRobosArquivados().contains(r1));
         verificar("remover inexistente", null, db.removerRobo(99));
 
-        titulo("\nListar robôs");
+        titulo("Listar robôs");
         db.inserirRobo(r2);
         db.inserirRobo(r3);
         verificar("lista tem 2 robôs", 2, db.listarRobos().size());
@@ -63,17 +63,17 @@ public class TestBaseDados {
         Artefacto a1 = new CristalEnergetico(1, "Cristal azul", 2.0, 50.0, 3, LocalDateTime.now(), 80.0, 5);
         Artefacto a2 = new MaterialRadioativo(2, "Urânio", 1.5, 90.0, 7, LocalDateTime.now(), 40.0, 100.0);
 
-        titulo("\nInserir artefacto");
+        titulo("Inserir artefacto");
         verificar("inserir artefacto novo", true, db.inserirArtefacto(a1));
         verificar("inserir o mesmo id outra vez", false, db.inserirArtefacto(a1));
         verificarExcecao("inserir null", IllegalArgumentException.class, () -> db.inserirArtefacto(null));
 
-        titulo("\nObter artefacto");
+        titulo("Obter artefacto");
         verificar("obter existente", a1, db.obterArtefacto(1));
         verificar("obter inexistente", null, db.obterArtefacto(99));
         verificarExcecao("obter id negativo", IllegalArgumentException.class, () -> db.obterArtefacto(-1));
 
-        titulo("\nEditar artefacto");
+        titulo("Editar artefacto");
         verificar("editar descrição e peso", true, db.editarArtefacto(1, "Cristal verde", 3.5));
         verificar("descrição mudou", "Cristal verde", db.obterArtefacto(1).getDescricao());
         verificar("nome acompanha a descrição", "Cristal verde", db.obterArtefacto(1).getNome());
@@ -84,13 +84,13 @@ public class TestBaseDados {
         verificar("editar só peso", true, db.editarArtefacto(1, "", 1.0));
         verificar("Peso mudou",    1.0, db.obterArtefacto(1).getPeso());
 
-        titulo("\nRemover e arquivar artefacto");
+        titulo("Remover e arquivar artefacto");
         verificar("remover devolve o artefacto", a1, db.removerArtefacto(1));
         verificar("removido já não se obtém", null, db.obterArtefacto(1));
         verificar("removido está no arquivo", true, db.listarArtefactosArquivados().contains(a1));
         verificar("remover inexistente", null, db.removerArtefacto(99));
 
-        titulo("\nListar artefactos");
+        titulo("Listar artefactos");
         db.inserirArtefacto(a2);
         verificar("lista tem 1 artefacto", 1, db.listarArtefactos().size());
     }
@@ -99,6 +99,6 @@ public class TestBaseDados {
         iniciar();
         testCRUDRobo();
         testCRUDArtefacto();
-        resumo("\nTeste da Base de Dados");
+        resumo("Teste da Base de Dados");
     }
 }
