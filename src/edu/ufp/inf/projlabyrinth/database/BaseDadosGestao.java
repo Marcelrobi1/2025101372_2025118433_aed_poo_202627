@@ -60,7 +60,7 @@ public class BaseDadosGestao implements DBGestaoPesquisasI, DBGestaoEntidadesI {
   public boolean editarSala(int id, int nivelSeguranca, double indicePerigo){
     verificarId(id);
     Sala sala = salas.get(id);
-    if (salas == null) {return false;}
+    if (sala == null) {return false;}
     sala.setNivelSeguranca(nivelSeguranca);
     sala.setIndicePerigo(indicePerigo);
     return true;
@@ -403,6 +403,54 @@ public class BaseDadosGestao implements DBGestaoPesquisasI, DBGestaoEntidadesI {
   public List<Artefacto> listarArtefactosArquivados() {
     List<Artefacto> lista = new ArrayList<>();
     for (int id: artefactosArquivados.keys()) lista.add(artefactosArquivados.get(id));
+    return lista;
+  }
+
+  // REGISTOS
+
+  @Override
+  public boolean inserirRegisto(RegistoEvento registo) {
+    if (registo == null) {
+      throw new IllegalArgumentException("O registo de evento não pode ser nulo!");
+    }
+    if (registos.contains(registo.getId())) {
+      return false;
+    }
+    registos.put(registo.getId(), registo);
+
+    Sala sala = salas.get(registo.getSalaId());
+    if (sala != null) {
+      sala.adicionarEvento(registo);
+    }
+    return true;
+  }
+
+  @Override
+  public RegistoEvento obterRegisto(int id) {
+    verificarId(id);
+    if (registos.contains(id)) {
+      return registos.get(id);
+    }
+    return null;
+  }
+
+  @Override
+  public RegistoEvento removerRegisto(int id) {
+    verificarId(id);
+    if (!registos.contains(id)) {
+      return null;
+    }
+    RegistoEvento registo = registos.get(id);
+    registos.delete(id);
+    return registo;
+  }
+
+  @Override
+  public List<RegistoEvento> listarRegistos() {
+    List<RegistoEvento> lista = new ArrayList<>();
+    for (int id : registos.keys()) {
+      lista.add(registos.get(id));
+    }
     return lista;
   }
 
