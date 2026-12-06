@@ -10,16 +10,20 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * The type Base dados gestao.
+ */
 public class BaseDadosGestao implements DBGestaoPesquisasI, DBGestaoEntidadesI {
   private final SeparateChainingHashST<Integer, Robo> robos = new SeparateChainingHashST<>();
   private final SeparateChainingHashST<Integer, Sala> salas = new SeparateChainingHashST<>();
   private final SeparateChainingHashST<Integer, EstacaoManutencao> estacoes = new SeparateChainingHashST<>();
   private final SeparateChainingHashST<Integer, Artefacto> artefactos= new SeparateChainingHashST<>();
   private final SeparateChainingHashST<Integer, RegistoEvento> registos = new SeparateChainingHashST<>();
-  //PEDRO: acrescenta aqui as tabelas faltantes
+  private final SeparateChainingHashST<Integer, Robo> robosArquivados = new SeparateChainingHashST<>();
+  private final SeparateChainingHashST<Integer, Artefacto> artefactosArquivados = new SeparateChainingHashST<>();
 
   private void verificarId(int id) {
-    if (id < 0) throw new IllegalArgumentException("Id nulo, entidade invalida!");
+    if (id < 0) throw new IllegalArgumentException("O Id não poder ser negtivo");
   }
   //Sala
   @Override
@@ -221,9 +225,10 @@ public class BaseDadosGestao implements DBGestaoPesquisasI, DBGestaoEntidadesI {
   }
 
   /**Metodo para inserir robo
-   * @param robo não pode ser nulo
+   * @param robo não pode ser negativo
+   * @throws IllegalArgumentException se o robo for nulo
    * @return false se o robo ja existe na tabela
-   * Adiciona o novo Robo. Key: id , Value: Robo
+   * Adiciona o novo Robo se ainda não existe na tabela. Key: id , Value: Robo
    * @return true se o robo for adicionado com exito*/
   @Override
   public boolean inserirRobo(Robo robo) {
@@ -233,7 +238,8 @@ public class BaseDadosGestao implements DBGestaoPesquisasI, DBGestaoEntidadesI {
     return true;
   }
   /**Metodo para obter o Robo
-   *@param id não pode ser nulo
+   *@param id não pode ser negativo
+   *@throws IllegalArgumentException se o id for negativo
    * @return Objeto Robo */
   @Override
   public Robo obterRobo(int id) {
@@ -242,63 +248,66 @@ public class BaseDadosGestao implements DBGestaoPesquisasI, DBGestaoEntidadesI {
     return null;
   }
   /**Metodo para remover robos
-   * @param id não pode ser nulo
-   * @return robo se não existir na tabela senao devolve null
+   * @param id não pode ser negativo
+   * @throws IllegalArgumentException se o id for negativo
+   * @return robo se existir na tabela senão devolve null
    * */
   @Override
   public Robo removerRobo(int id) {
     verificarId(id);
-    if (!robos.contains(id)){
-      return null;
-    }
-    Robo robo = obterRobo(id);
+    if (!robos.contains(id)) return null;
+    Robo robo = robos.get(id);
     robos.delete(id);
+    robo.getSala().removerRobo(robo);
+    robosArquivados.put(id, robo);
     return robo;
   }
   /**Metodo para editar Robos
-   * @param id não pode ser nul ou estar vazio
-   *           key para obter o robo
-   * @param nome se for null edita só o modelo
-   * @param modelo se for null edita so
-   * @return true se edita o robo exitosamente, false se o robo não existir na tabela
-   * @throws IllegalArgumentException se o Id for null ou se parametros nome e modelo forem null em simultaneo */
+   * @param id não pode ser nulo ou estar vazio (key para obter o robo)
+   * @param nome o nome novo
+   * @param modelo o modelo novo
+   * @return true se edita o robo for editado, false se o robo não existir na tabela
+   * @throws IllegalArgumentException se o id for negativo ou se o nome e o modelo forem null em simultâneo */
   @Override
   public boolean editarRobo(int id, String nome, String modelo){
     verificarId(id);
-    if (!robos.contains(id)){
-      return false;
-    }
+
+    if (!robos.contains(id)) return false;
+
+    boolean semNome = nome == null || nome.isBlank();
+    boolean semModelo = modelo == null || modelo.isBlank();
+
+    if (semNome && semModelo) throw new IllegalArgumentException("Indique o nome, o modelo ou os dois");
 
     Robo robo = robos.get(id);
 
-    if (nome==null || nome.isBlank()){
-      if (modelo==null || modelo.isBlank()) throw new IllegalArgumentException("Ambos parametros vazios ou nulos");
-      robo.setModelo(modelo);
-      robos.put(id, robo);
-      return true;
-    }
-    if (modelo==null || modelo.isBlank()){
-      robo.setNome(nome);
-      robos.put(id, robo);
-      return true;
-    }
-    robo.setNome(nome);
-    robo.setModelo(modelo);
-    robos.put(id, robo);
+    if (!semNome) robo.setNome(nome);
+    if (!semModelo) robo.setModelo(modelo);
     return true;
   }
+
   /**Metodo para obter a Lista de Robos
    * @return uma lista de objetos de tipo Robo*/
   @Override
   public List<Robo> listarRobos(){
     List<Robo> lista = new ArrayList<>();
-    for (int id : robos.keys()){
-      lista.add(robos.get(id));
-    }
+    for (int id : robos.keys()) lista.add(robos.get(id));
+    return lista;
+  }
+
+  public List<Robo> listarRobosArquivados(){
+    List<Robo> lista = new ArrayList<>();
+    for (int id : robosArquivados.keys()) lista.add(robosArquivados.get(id));
     return lista;
   }
 
   @Override
+  /**Metodo para inserir Artefacto
+   * @param artefacto não pode ser nulo
+   * @throws IllegalArgumentException se o artefacto for nulo
+   * @return false se o artefacto ja existe na tabela
+   * Se o artefacto ainda não existe na tabela, adiciona o novo artefacto. Key: id , Value: Robo
+   * @return true se o artefacto for adicionado com exito*/
   public boolean inserirArtefacto(Artefacto artefacto) {
     if (artefacto == null) throw new IllegalArgumentException("Artefacto nulo");
     if (artefactos.contains(artefacto.getId())) return false;
@@ -306,34 +315,78 @@ public class BaseDadosGestao implements DBGestaoPesquisasI, DBGestaoEntidadesI {
     return true;
   }
 
+  /**Metodo para remover Artefactos
+   * @param id não pode ser negativo
+   * @throws IllegalArgumentException se o id for negativo
+   * @return Artefacto a, se existir na tabela senão devolve null
+   * */
   @Override
   public Artefacto removerArtefacto(int id) {
     verificarId(id);
-    Artefacto a = artefactos.get(id);
-    if (a != null) artefactos.delete(id);
-    return a;
+    Artefacto artefacto = artefactos.get(id);
+    if (artefacto == null) return null;
+    artefactos.delete(id);
+
+    //Remove o artefacto de cada Robo
+    for (int idRobo : robos.keys()) robos.get(idRobo).removerArtefacto(artefacto);
+    //Remove o artefacto de cada Sala
+    for (int idSala : salas.keys()) salas.get(idSala).removerArtefacto(artefacto);
+
+    artefactosArquivados.put(id, artefacto);
+    return artefacto;
   }
 
+  /**Metodo para editar Artefactos
+   * @param id não pode ser nul ou estar vazio
+   *           key para obter o Artefacto
+   * @param descricao a decrição nova
+   * @param peso o peso novo
+   * @throws IllegalArgumentException se o nome e o modelo forem null em simultâneo ou se o id for negativo
+   * @return true se edita o Artefacto exitosamente, false se o robo não existir na tabela
+   * */
   @Override
   public boolean editarArtefacto(int id, String descricao, double peso) {
     verificarId(id);
-    Artefacto a = artefactos.get(id);
-    if (a == null) return false;
-    a.setDescricao(descricao);
-    a.setPeso(peso);
+
+    if  (!artefactos.contains(id)) return false;
+    boolean semDescricao = descricao == null || descricao.isBlank();
+    boolean semPeso = peso <= 0;
+    if (semDescricao && semPeso) throw new IllegalArgumentException("Decrição nula ou vazia e peso ivalido ");
+
+    Artefacto artefacto = artefactos.get(id);
+
+    if (!semPeso) artefacto.setPeso(peso);
+    if (!semDescricao) artefacto.setDescricao(descricao);
     return true;
   }
 
+  /**Metodo para obter Artefacto
+   *@param id não pode ser negativo
+   * @throws IllegalArgumentException se o id for negativo
+   *@return Artefacto a */
   @Override
   public Artefacto obterArtefacto(int id) {
     verificarId(id);
     return artefactos.get(id);
   }
 
+  /**Metodo para Listar artefactos
+   *
+   * @return Lista de artefactps
+   * */
   @Override
   public List<Artefacto> listarArtefactos() {
     List<Artefacto> lista = new ArrayList<>();
     for (int id : artefactos.keys()) lista.add(artefactos.get(id));
+    return lista;
+  }
+  /**
+   * Metodo para listar artefactos arquivados
+   * @return Lista de artefactos arquivados*/
+  @Override
+  public List<Artefacto> listarArtefactosArquivados() {
+    List<Artefacto> lista = new ArrayList<>();
+    for (int id: artefactosArquivados.keys()) lista.add(artefactosArquivados.get(id));
     return lista;
   }
 

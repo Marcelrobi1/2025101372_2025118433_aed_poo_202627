@@ -92,30 +92,6 @@ public class EstacaoManutencao extends Sala {
     return atendido;
   }
 
-  // EQUALS, HASHCODE & TOSTRING
-
-  /**
-   * Compara esta estação com outro objeto.
-   * Duas estações são iguais quando têm o mesmo identificador.
-   * @param o objeto a comparar com esta estação
-   * @return {@code true} se os objetos forem iguais; {@code false} caso contrário
-   */
-  @Override
-  public boolean equals(Object o) {
-    if (this == o) return true;
-    if (o == null || getClass() != o.getClass()) return false;
-    EstacaoManutencao that = (EstacaoManutencao) o;
-    return Objects.equals(this.getId(), that.getId());
-  }
-
-  /**
-   * Devolve o código hash da estação, calculado a partir do identificador.
-   * @return código hash da estação
-   */
-//  @Override
-//  public int hashCode() {
-//    return Objects.hash(id);
-//  }
 
   /**
    * Devolve uma representação textual da estação.

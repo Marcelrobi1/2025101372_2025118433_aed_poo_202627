@@ -35,13 +35,18 @@ public abstract class Artefacto extends Entidade {
    * @param dataDescoberta     the data descoberta
    */
   public Artefacto(int id, String descricao, double peso, double valorCientifico, int impactoOperacional, LocalDateTime dataDescoberta) {
-    super(id, descricao);
+
     if (peso <= 0) {
       throw new IllegalArgumentException("Peso não pode ser inferior ou igual a 0");
     }
     if (valorCientifico <= 0) {
       throw new IllegalArgumentException("Valor cientifico não pode ser inferior ou igual a 0");
     }
+    if (dataDescoberta == null) {
+      throw new IllegalArgumentException("A data de descoberta não pode ser nula");
+      }
+
+    super(id, descricao);
     this.descricao = descricao;
     this.peso = peso;
     this.valorCientifico = valorCientifico;
@@ -96,6 +101,8 @@ public abstract class Artefacto extends Entidade {
    * @param descricao descrição do Artefacto
    */
   public void setDescricao(String descricao) {
+    if (descricao == null || descricao.isBlank()) throw new IllegalArgumentException("descrição vazia ou nula");
+    setNome(descricao);
     this.descricao = descricao;
   }
 
@@ -104,6 +111,7 @@ public abstract class Artefacto extends Entidade {
    * @param peso do artefacto
    */
   public void setPeso(double peso) {
+    if (peso <= 0) throw  new IllegalArgumentException("Peso não pode ser inferior ou igual a 0");
     this.peso = peso;
   }
 
@@ -112,6 +120,7 @@ public abstract class Artefacto extends Entidade {
    * @param valorCientifico do artefacto
    */
   public void setValorCientifico(double valorCientifico) {
+    if (valorCientifico <= 0) throw new IllegalArgumentException("Valor cientifico não pode ser inferior ou igual a 0");
     this.valorCientifico = valorCientifico;
   }
 
@@ -129,27 +138,15 @@ public abstract class Artefacto extends Entidade {
   public String toString() {
     return descrever();
   }
-  //Equals e Hashcode
-  @Override
-  public boolean equals(Object o) {
-    if (o == null || getClass() != o.getClass()) return false;
-    Artefacto artefacto = (Artefacto) o;
-    return Objects.equals(this.getId(), artefacto.getId());
-  }
-
-  @Override
-  public int hashCode() {
-    return this.hashCode();
-  }
 
 
   /**
-   * Função astrata, cada artefacto tem um tipo de risco diferente @return  the double
+   * Função abstrata, cada artefacto tem um tipo de risco diferente @return  risco calculado (Double)
    */
   public abstract double calcularRisco();
 
   /**
-   * Função astrata, cada artefacto tem uma descrição unica @return  the string
+   * Função abstrata, cada artefacto tem uma descrição unica @return descrição (String)
    */
   public abstract String descrever();
 

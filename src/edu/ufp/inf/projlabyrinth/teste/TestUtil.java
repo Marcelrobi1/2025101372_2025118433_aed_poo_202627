@@ -22,7 +22,7 @@ public final class TestUtil {
 
     /** Imprime um título de secção. */
     public static void titulo(String texto) {
-        System.out.println(texto);
+        System.out.println("\n==" + texto + " ==");
     }
 
     /**
@@ -63,7 +63,7 @@ public final class TestUtil {
 
     /** Imprime o resumo da classe de testes. */
     public static void resumo(String nomeTeste) {
-        System.out.println("\n=== " + nomeTeste + ": " + (total - falhas) + "/" + total
-                + " OK, falhas: " + falhas + " ===");
+        System.out.println("\n**=== " + nomeTeste + ": " + (total - falhas) + "/" + total
+                + " OK, falhas: " + falhas + " ===**");
     }
 }

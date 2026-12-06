@@ -229,25 +229,6 @@ public class Sala extends Entidade {
     return new ArrayList<>(this.artefactos);
   }
 
-  // EQUALS, HASHCODE & TOSTRING
-
-  /**
-   * Compara esta sala com outro objeto.
-   * Duas salas são iguais quando têm o mesmo identificador e pertencem
-   * à mesma classe.
-   * @param o objeto a comparar com esta sala
-   * @return {@code true} se os objetos forem iguais; {@code false} caso contrário
-   */
-  @Override
-  public boolean equals(Object o) {
-    if (this == o) return true;
-    if (o == null || getClass() != o.getClass()) return false;
-    Sala sala = (Sala) o;
-    // Duas salas são iguais se tiverem exatamente o mesmo ID
-    if (this.getId() != sala.getId()) return false;
-    return true;
-  }
-
 
   /**
    * Devolve uma representação textual da sala.
