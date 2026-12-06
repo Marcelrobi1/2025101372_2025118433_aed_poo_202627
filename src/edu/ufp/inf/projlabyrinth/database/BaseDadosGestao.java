@@ -19,7 +19,8 @@ public class BaseDadosGestao implements DBGestaoPesquisasI, DBGestaoEntidadesI {
   private final SeparateChainingHashST<Integer, EstacaoManutencao> estacoes = new SeparateChainingHashST<>();
   private final SeparateChainingHashST<Integer, Artefacto> artefactos= new SeparateChainingHashST<>();
   private final SeparateChainingHashST<Integer, RegistoEvento> registos = new SeparateChainingHashST<>();
-  //PEDRO: acrescenta aqui as tabelas faltantes
+  private final SeparateChainingHashST<Integer, Robo> robosArquivados = new SeparateChainingHashST<>();
+  private final SeparateChainingHashST<Integer, Artefacto> artefactosArquivados = new SeparateChainingHashST<>();
 
   private void verificarId(int id) {
     if (id < 0) throw new IllegalArgumentException("O Id não poder ser negtivo");
@@ -254,11 +255,11 @@ public class BaseDadosGestao implements DBGestaoPesquisasI, DBGestaoEntidadesI {
   @Override
   public Robo removerRobo(int id) {
     verificarId(id);
-    if (!robos.contains(id)){
-      return null;
-    }
-    Robo robo = obterRobo(id);
+    if (!robos.contains(id)) return null;
+    Robo robo = robos.get(id);
     robos.delete(id);
+    robo.getSala().removerRobo(robo);
+    robosArquivados.put(id, robo);
     return robo;
   }
   /**Metodo para editar Robos
@@ -290,9 +291,13 @@ public class BaseDadosGestao implements DBGestaoPesquisasI, DBGestaoEntidadesI {
   @Override
   public List<Robo> listarRobos(){
     List<Robo> lista = new ArrayList<>();
-    for (int id : robos.keys()){
-      lista.add(robos.get(id));
-    }
+    for (int id : robos.keys()) lista.add(robos.get(id));
+    return lista;
+  }
+
+  public List<Robo> listarRobosArquivados(){
+    List<Robo> lista = new ArrayList<>();
+    for (int id : robosArquivados.keys()) lista.add(robosArquivados.get(id));
     return lista;
   }
 
@@ -318,9 +323,17 @@ public class BaseDadosGestao implements DBGestaoPesquisasI, DBGestaoEntidadesI {
   @Override
   public Artefacto removerArtefacto(int id) {
     verificarId(id);
-    Artefacto a = artefactos.get(id);
-    if (a != null) artefactos.delete(id);
-    return a;
+    Artefacto artefacto = artefactos.get(id);
+    if (artefacto == null) return null;
+    artefactos.delete(id);
+
+    //Remove o artefacto de cada Robo
+    for (int idRobo : robos.keys()) robos.get(idRobo).removerArtefacto(artefacto);
+    //Remove o artefacto de cada Sala
+    for (int idSala : salas.keys()) salas.get(idSala).removerArtefacto(artefacto);
+
+    artefactosArquivados.put(id, artefacto);
+    return artefacto;
   }
 
   /**Metodo para editar Artefactos
@@ -366,6 +379,15 @@ public class BaseDadosGestao implements DBGestaoPesquisasI, DBGestaoEntidadesI {
   public List<Artefacto> listarArtefactos() {
     List<Artefacto> lista = new ArrayList<>();
     for (int id : artefactos.keys()) lista.add(artefactos.get(id));
+    return lista;
+  }
+  /**
+   * Metodo para listar artefactos arquivados
+   * @return Lista de artefactos arquivados*/
+  @Override
+  public List<Artefacto> listarArtefactosArquivados() {
+    List<Artefacto> lista = new ArrayList<>();
+    for (int id: artefactos.keys()) lista.add(artefactos.get(id));
     return lista;
   }
 

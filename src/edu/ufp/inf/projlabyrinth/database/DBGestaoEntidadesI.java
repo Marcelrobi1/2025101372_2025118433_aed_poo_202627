@@ -50,6 +50,10 @@ public interface DBGestaoEntidadesI {
      * @return Lista de robos
      */
     List<Robo> listarRobos();
+    /**
+     * Listar Robos Arquivados
+     * @return Lista de robos arquivados*/
+    List<Robo> listarRobosArquivados();
 
     //ARTEFACTOS
     /**
@@ -92,6 +96,11 @@ public interface DBGestaoEntidadesI {
      * @return lista de artefactos
      */
     List<Artefacto> listarArtefactos();
+    /**
+     * Listar artefactos arquivados
+     * @return lista de artefactos arquivados*/
+    List<Artefacto> listarArtefactosArquivados();
+
 
     //Salas
     boolean inserirSala(Sala sala);
