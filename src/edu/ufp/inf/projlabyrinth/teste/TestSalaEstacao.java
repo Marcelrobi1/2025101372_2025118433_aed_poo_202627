@@ -17,7 +17,7 @@ public class TestSalaEstacao {
 
     /** Testa a criação de salas e as validações do construtor. */
     public static void testesCriacaoSala() {
-        titulo("\n== Sala: criação e validações ==");
+        titulo("Sala: criação e validações");
         Sala segura = new Sala(10, "ZONA-SEG-01", TipoZona.ARMAZEM, 2, 25.0, DATA);
         verificar("id", 10, segura.getId());
         verificar("nome", "ZONA-SEG-01", segura.getNome());
@@ -61,7 +61,7 @@ public class TestSalaEstacao {
 
     /** Testa a gestão das listas de robôs e artefactos da sala. */
     public static void testesListasSala() {
-        titulo("\n== Sala: listas de robôs e artefactos ==");
+        titulo("Sala: listas de robôs e artefactos");
         Sala sala = new Sala(30, "LAB-30", TipoZona.LABORATORIO, 3, 10.0, DATA);
 
         // O construtor do Robo já o coloca na sala
@@ -99,7 +99,7 @@ public class TestSalaEstacao {
 
     /** Testa o movimento de um robô entre duas salas. */
     public static void testesMovimento() {
-        titulo("\n== Robo.mover entre salas ==");
+        titulo("Robo.mover entre salas");
         Sala origem = new Sala(40, "ORIGEM", TipoZona.ARMAZEM, 1, 5.0, DATA);
         Sala destino = new Sala(41, "DESTINO", TipoZona.ARMAZEM, 1, 5.0, DATA);
         Robo r = new RoboExplorador(40, "Mover-40", "MK-1", 90, DATA, origem, 100.0, 10.0);
@@ -116,7 +116,7 @@ public class TestSalaEstacao {
 
     /** Testa equals, hashCode e toString (a igualdade é pelo id e pela classe). */
     public static void testesEqualsSala() {
-        titulo("\n== Sala/Estação: equals, hashCode, toString ==");
+        titulo("Sala/Estação: equals, hashCode, toString");
         Sala a = new Sala(50, "A", TipoZona.ARMAZEM, 1, 10.0, DATA);
         Sala mesmoId = new Sala(50, "OUTRO-NOME", TipoZona.REATOR, 9, 99.0, DATA);
         Sala outroId = new Sala(51, "A", TipoZona.ARMAZEM, 1, 10.0, DATA);
@@ -138,7 +138,7 @@ public class TestSalaEstacao {
 
     /** Testa a criação de estações e o facto de uma estação ser uma Sala. */
     public static void testesCriacaoEstacao() {
-        titulo("\n== Estação: criação e validações ==");
+        titulo("Estação: criação e validações");
         EstacaoManutencao rep =
                 new EstacaoManutencao(1, "Estação Alfa", TipoZona.LABORATORIO, 3, 20.0, DATA, TipoServico.REPARACAO);
         verificar("id", 1, rep.getId());
@@ -170,7 +170,7 @@ public class TestSalaEstacao {
 
     /** Testa o atendimento: reparação, carga e os casos em que não há nada a fazer. */
     public static void testesAtendimento() {
-        titulo("\n== Estação: atender robôs ==");
+        titulo("Estação: atender robôs");
         EstacaoManutencao rep =
                 new EstacaoManutencao(1, "Estação Alfa", TipoZona.LABORATORIO, 3, 20.0, DATA, TipoServico.REPARACAO);
         EstacaoManutencao carga =

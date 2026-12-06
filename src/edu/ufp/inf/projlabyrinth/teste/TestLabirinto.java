@@ -63,7 +63,7 @@ public class TestLabirinto {
 
     /** Testa o registo de salas: limites, duplicados, nulos e consulta por id. */
     public static void testesSalas() {
-        titulo("\n== Labirinto: registo de salas ==");
+        titulo("Labirinto: registo de salas");
         Labirinto lab = new Labirinto(3);
         verificar("número de vértices", 3, lab.getEWD().V());
         verificar("começa sem ramos", 0, lab.getEWD().E());
@@ -89,7 +89,7 @@ public class TestLabirinto {
 
     /** Testa as validações de adicionarRamo: nenhuma tentativa falhada pode deixar um ramo no grafo. */
     public static void testesValidacaoRamos() {
-        titulo("\n== Labirinto: validações de adicionarRamo ==");
+        titulo("Labirinto: validações de adicionarRamo");
         Labirinto lab = new Labirinto(3);
         Sala s0 = sala(0);
         Sala s1 = sala(1);
@@ -119,7 +119,7 @@ public class TestLabirinto {
 
     /** Testa a estrutura do grafo: número de ramos, adjacências e direção. */
     public static void testesEstrutura() {
-        titulo("\n== Labirinto: estrutura do grafo ==");
+        titulo("Labirinto: estrutura do grafo");
         Labirinto lab = criarLabirintoExemplo();
         verificar("número de ramos", 3, lab.getEWD().E());
 
@@ -138,7 +138,7 @@ public class TestLabirinto {
 
     /** Testa o peso seleccionado: o mesmo grafo dá caminhos diferentes consoante o peso. */
     public static void testesPesos() {
-        titulo("\n== Labirinto: Dijkstra com DISTANCIA e TEMPO ==");
+        titulo("Labirinto: Dijkstra com DISTANCIA e TEMPO");
         Labirinto lab = criarLabirintoExemplo();
 
         // Peso DISTANCIA (por omissão)
@@ -172,7 +172,7 @@ public class TestLabirinto {
 
     /** Testa o Ramo isolado: getters, weight() e toString. */
     public static void testesRamo() {
-        titulo("\n== Ramo ==");
+        titulo("Ramo");
         Labirinto lab = new Labirinto(2);
         Sala a = sala(0);
         Sala b = sala(1);

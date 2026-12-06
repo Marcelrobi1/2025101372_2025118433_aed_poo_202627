@@ -18,7 +18,7 @@ public class TestRobos {
      * Tenta transportar um artefacto null, captura a exceção e imprime-a
      * imprime a descrição do Robo Transportador*/
     public static void testRoboTransporte() {
-        titulo("== RoboTransporte ==");
+        titulo("RoboTransporte");
         Sala s1 = new Sala(1, "COR-1", TipoZona.ARMAZEM, 5, 3, LocalDate.of(2026, 11, 1));
         Sala s2 = new Sala(2, "LAB-1", TipoZona.LABORATORIO, 4, 2, LocalDate.of(2026, 11, 1));
         RoboTransporte t = new RoboTransporte(3, "Transporte", "z1000", 80,
@@ -36,21 +36,10 @@ public class TestRobos {
 
         t.removerArtefacto(cristal);
         verificar("carga volta a 0 depois de remover", 0.0, t.getCargaAtual());
-
-        try {
-            t.transportar(null, null);
-            verificar("artefacto nulo", "IllegalArgumentException", "nenhuma exceção");
-        } catch (IllegalArgumentException e) {
-            verificar("artefacto nulo", "IllegalArgumentException", "IllegalArgumentException");
-        }
+        verificarExcecao("artefacto nulo", IllegalArgumentException.class, () -> t.transportar(null, s2));
 
         t.transportar(leve, s2);
-        try {
-            t.transportar(leve,s2);
-            verificar("artefacto repetido", "IllegalArgumentException", "nenhuma exceção");
-        } catch (IllegalArgumentException e) {
-            verificar("artefacto repetido", "IllegalArgumentException", "IllegalArgumentException");
-        }
+        verificarExcecao("artefacto repetido", IllegalArgumentException.class, () -> t.transportar(leve, s2));
 
         System.out.println(t.descrever());
 
@@ -64,18 +53,13 @@ public class TestRobos {
      * verificamos se a bateria do robo forte diminuiu logo de se mover de sala
      * imprime a descrição do robo explorador*/
     public static void testRoboExplorador() {
-        titulo("== RoboExplorador ==");
+        titulo("RoboExplorador");
         Sala s1 = new Sala(1, "COR-1", TipoZona.ARMAZEM, 5, 3, LocalDate.of(2026, 11, 1));
         Sala s2 = new Sala(2, "LAB-1", TipoZona.LABORATORIO, 4, 2, LocalDate.of(2026, 11, 1));
         RoboExplorador fraco = new RoboExplorador(1, "Fraco", "z1000", 3, LocalDate.of(2026, 10, 1), s1, 6, 4);
         RoboExplorador forte = new RoboExplorador(2, "Forte", "z1000", 50, LocalDate.of(2026, 10, 1), s1, 6, 4);
 
-        try {
-            fraco.explorar(s2);
-            verificar("bateria 3 não pode explorar", "IllegalArgumentException", "nenhuma exceção");
-        } catch (IllegalArgumentException e) {
-            verificar("bateria 3 não pode explorar", "IllegalArgumentException", "IllegalArgumentException");
-        }
+        verificarExcecao("Explorar com bateria insuficiente", IllegalArgumentException.class, () -> fraco.explorar(s2));
         verificar("o robô fraco continua na sala S1", 1, fraco.getSala().getId());
 
         forte.explorar(s2);

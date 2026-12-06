@@ -30,7 +30,7 @@ public class CristalEnergetico extends Artefacto {
    */
   public CristalEnergetico(int id, String descricao, double peso, double valorCientifico, int impactoOperacional, LocalDateTime dataDescoberta, double energiaArmazenada, int estabilidade) {
     if (estabilidade < 0 || estabilidade > 10) {
-      throw new IllegalArgumentException("O estabilidade deve ser maior que zero");
+      throw new IllegalArgumentException("A estabilidade deve ser entre 0 e 10");
     }
     if (energiaArmazenada < 0) {
       throw new IllegalArgumentException("A energia armazenada nao pode ser negativa");
