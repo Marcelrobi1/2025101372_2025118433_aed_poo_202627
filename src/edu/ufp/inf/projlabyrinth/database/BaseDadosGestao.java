@@ -350,8 +350,7 @@ public class BaseDadosGestao implements DBGestaoPesquisasI, DBGestaoEntidadesI {
 
     if  (!artefactos.contains(id)) return false;
     boolean semDescricao = descricao == null || descricao.isBlank();
-    boolean semPeso = Double.valueOf(peso).doubleValue() <= peso;
-
+    boolean semPeso = peso <= 0;
     if (semDescricao && semPeso) throw new IllegalArgumentException("Decrição nula ou vazia e peso ivalido ");
 
     Artefacto artefacto = artefactos.get(id);
@@ -387,7 +386,7 @@ public class BaseDadosGestao implements DBGestaoPesquisasI, DBGestaoEntidadesI {
   @Override
   public List<Artefacto> listarArtefactosArquivados() {
     List<Artefacto> lista = new ArrayList<>();
-    for (int id: artefactos.keys()) lista.add(artefactos.get(id));
+    for (int id: artefactosArquivados.keys()) lista.add(artefactosArquivados.get(id));
     return lista;
   }
 

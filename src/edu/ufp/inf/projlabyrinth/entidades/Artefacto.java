@@ -101,6 +101,7 @@ public abstract class Artefacto extends Entidade {
    * @param descricao descrição do Artefacto
    */
   public void setDescricao(String descricao) {
+    if (descricao == null || descricao.isBlank()) throw new IllegalArgumentException("descrição vazia ou nula");
     setNome(descricao);
     this.descricao = descricao;
   }
