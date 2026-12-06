@@ -1,14 +1,16 @@
 package edu.ufp.inf.projlabyrinth.registo;
 
+import java.time.LocalDateTime;
+
 /**
  * Regista o percurso de um robô entre duas salas do labirinto.
  * A sala de destino também é guardada como a sala associada ao evento.
  */
 public class RegistoPercurso extends RegistoEvento {
 
-  private String salaOrigemId;
+  private int salaOrigemId;
 
-  private String salaDestinoId;
+  private int salaDestinoId;
 
     /**
      * Cria um registo de percurso com a data e hora atuais.
@@ -18,25 +20,22 @@ public class RegistoPercurso extends RegistoEvento {
      * @param robotId identificador do robô que efetuou o percurso
      * @throws IllegalArgumentException se algum identificador obrigatório for nulo ou vazio
      */
-    public RegistoPercurso(String id, String salaOrigemId, String salaDestinoId, String robotId) {
-        super(id, java.time.LocalDateTime.now(), robotId, salaDestinoId);
+    public RegistoPercurso(int id, LocalDateTime timestamp, int robotId, int salaOrigemId, int salaDestinoId) {
+        super(id, timestamp, robotId, salaDestinoId);
 
-        if (salaOrigemId == null || salaOrigemId.isBlank()) {
-            throw new IllegalArgumentException("O ID da sala de origem não pode ser nulo ou vazio!");
+        if (salaOrigemId <= 0) {
+            throw new IllegalArgumentException("O ID da sala de origem deve ser positivo!");
         }
-        if (salaDestinoId == null || salaDestinoId.isBlank()) {
-            throw new IllegalArgumentException("O ID da sala de destino não pode ser nulo ou vazio!");
-        }
-
         this.salaOrigemId = salaOrigemId;
-        this.salaDestinoId = salaDestinoId;
     }
+
+
   //GETTERS & SETTERS
     /**
      * Obtém o identificador da sala de origem do percurso.
      * @return identificador da sala de origem
      */
-    public String getSalaOrigemId() {
+    public int getSalaOrigemId() {
         return salaOrigemId;
     }
 
@@ -45,7 +44,7 @@ public class RegistoPercurso extends RegistoEvento {
      * Obtém o identificador da sala de destino do percurso.
      * @return identificador da sala de destino
      */
-    public String getSalaDestinoId() {
+    public int getSalaDestinoId() {
         return salaDestinoId;
     }
 
@@ -58,6 +57,6 @@ public class RegistoPercurso extends RegistoEvento {
     @Override
     public String descrever() {
         return "[" + getTimestamp() + "] Percurso: O Robô '" + getRobotId() +
-                "' deslocou-se da sala '" + salaOrigemId + "' para a sala '" + salaDestinoId + "'.";
+                "' deslocou-se da sala '" + salaOrigemId + "' para a sala '" + getSalaId() + "'.";
     }
 }
