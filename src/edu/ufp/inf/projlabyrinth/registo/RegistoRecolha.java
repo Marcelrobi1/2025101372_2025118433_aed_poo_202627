@@ -1,6 +1,5 @@
 package edu.ufp.inf.projlabyrinth.registo;
 
-
 import java.time.LocalDateTime;
 
 /**
@@ -9,7 +8,7 @@ import java.time.LocalDateTime;
  */
 public class RegistoRecolha extends RegistoEvento {
 
-  private String artefactoId;
+  private int artefactoId;
 
   private double pesoRecolhido;
 
@@ -26,9 +25,12 @@ public class RegistoRecolha extends RegistoEvento {
    * @throws IllegalArgumentException se o identificador do artefacto for nulo ou vazio,
    *                                  ou se o peso ou valor científico forem negativos
    */
-  public RegistoRecolha(String id, String artefactoId, double pesoRecolhido, double valorCientifico, String robotId, String salaId) {
-    if (artefactoId == null || artefactoId.isBlank()) {
-      throw new IllegalArgumentException("O ID do artefacto não pode ser nulo ou vazio!");
+  public RegistoRecolha(int id, LocalDateTime timestamp, int robotId, int salaId, int artefactoId, double pesoRecolhido, double valorCientifico) {
+
+    super(id, timestamp, robotId, salaId);
+
+    if (artefactoId <= 0) {
+      throw new IllegalArgumentException("O ID do artefacto deve ser positivo!");
     }
     if (pesoRecolhido < 0.0) {
       throw new IllegalArgumentException("O peso recolhido não pode ser negativo!");
@@ -37,7 +39,6 @@ public class RegistoRecolha extends RegistoEvento {
       throw new IllegalArgumentException("O valor científico não pode ser negativo!");
     }
 
-    super(id, LocalDateTime.now(), robotId, salaId);
 
     this.artefactoId = artefactoId;
     this.pesoRecolhido = pesoRecolhido;
@@ -49,7 +50,7 @@ public class RegistoRecolha extends RegistoEvento {
    * Obtém o identificador do artefacto recolhido.
    * @return identificador do artefacto
    */
-  public String getArtefactoId() {
+  public int getArtefactoId() {
     return artefactoId;
   }
 
@@ -66,6 +67,9 @@ public class RegistoRecolha extends RegistoEvento {
    * @param pesoRecolhido novo peso recolhido
    */
   public void setPesoRecolhido(double pesoRecolhido) {
+    if (pesoRecolhido < 0.0) {
+      throw new IllegalArgumentException("O peso recolhido não pode ser negativo!");
+    }
     this.pesoRecolhido = pesoRecolhido;
   }
 
@@ -82,6 +86,9 @@ public class RegistoRecolha extends RegistoEvento {
    * @param valorCientifico novo valor científico
    */
   public void setValorCientifico(double valorCientifico) {
+    if (valorCientifico < 0.0) {
+      throw new IllegalArgumentException("O valor científico não pode ser negativo!");
+    }
     this.valorCientifico = valorCientifico;
   }
 

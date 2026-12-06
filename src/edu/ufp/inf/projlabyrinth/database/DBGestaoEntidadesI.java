@@ -1,6 +1,7 @@
 package edu.ufp.inf.projlabyrinth.database;
 
 import edu.ufp.inf.projlabyrinth.entidades.*;
+import edu.ufp.inf.projlabyrinth.registo.RegistoEvento;
 
 import java.util.List;
 
@@ -118,6 +119,11 @@ public interface DBGestaoEntidadesI {
     EstacaoManutencao obterEstacao(int id);
     List<EstacaoManutencao> listarEstacoes();
 
+    // Registos
+    boolean inserirRegisto(RegistoEvento registo);
+    RegistoEvento obterRegisto(int id);
+    RegistoEvento removerRegisto(int id);
+    List<RegistoEvento> listarRegistos();
 
 
 }

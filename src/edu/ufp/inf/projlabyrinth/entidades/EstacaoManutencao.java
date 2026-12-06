@@ -9,31 +9,28 @@ import java.util.Objects;
  */
 public class EstacaoManutencao extends Sala {
 
-
-
   private TipoServico tipoServico;
 
   /**
    * Cria uma estação de manutenção com os dados indicados.
-   * Herdado da clase sala:
-   *            @param id, identificador da estação de manutenção
-   *            @param nome, nome da estação
-   *            @param dataDeteccao,
-   *
+   * @param id, identificador da estação de manutenção
+   * @param nome, nome da estação
+   * @param tipoZona, tipo de zona da estação
+   * @param nivelSeguranca, nível de segurança da estação
+   * @param indicePerigo, índice de perigo da estação
+   * @param dataDeteccao, data de deteção da estação
    * @param tipoServico tipo de serviço, que não pode ser nulo
    * @throws IllegalArgumentException se algum dos dados obrigatórios for inválido
    */
   public EstacaoManutencao(int id, String nome, TipoZona tipoZona, int nivelSeguranca,
                            double indicePerigo, LocalDate dataDeteccao, TipoServico tipoServico) {
 
-    super(id, nome, tipoZona, nivelSeguranca, indicePerigo, dataDeteccao);
-
     // Validações
 
     if (tipoServico == null) {
       throw new IllegalArgumentException("O tipo de serviço não pode ser nulo!");
     }
-
+    super(id, nome, tipoZona, nivelSeguranca, indicePerigo, dataDeteccao);
     this.tipoServico = tipoServico;
   }
 
@@ -47,7 +44,9 @@ public class EstacaoManutencao extends Sala {
 
 
   /**Atribui o Tipo de serviço
-   * @param tipoServico não pode ser null*/
+   * @param tipoServico não pode ser null
+   * @throws IllegalArgumentException se o tipo de serviço for null
+   */
   public void setTipoServico(TipoServico tipoServico) {
     if (tipoServico == null) {
       throw new IllegalArgumentException("O tipo de serviço não pode ser nulo!");
@@ -61,6 +60,7 @@ public class EstacaoManutencao extends Sala {
    * Verifica se o robô está na mesma sala, repara robôs avariados e recarrega
    * a bateria até 100%.
    * @param r robô a atender, que não pode ser nulo
+   * @return {@code true} se o robô foi reparado ou recarregado; {@code false} caso contrário
    * @throws IllegalArgumentException se o robô for nulo
    * @throws IllegalStateException se o robô não estiver na sala da estação ou estiver inativo
    */
@@ -92,6 +92,7 @@ public class EstacaoManutencao extends Sala {
     return atendido;
   }
 
+  // TOSTRING
 
   /**
    * Devolve uma representação textual da estação.

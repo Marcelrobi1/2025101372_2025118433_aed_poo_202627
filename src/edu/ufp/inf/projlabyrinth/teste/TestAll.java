@@ -7,6 +7,7 @@ public class TestAll {
             TestRobos.main(args);
             TestLabirinto.main(args);
             TestBaseDados.main(args);
+            TestRegisto.testRegisto();
     }
 
 }

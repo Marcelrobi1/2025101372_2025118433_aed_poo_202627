@@ -11,13 +11,13 @@ import java.util.Objects;
  */
 public abstract class RegistoEvento {
 
-  private String id;
+  private int id;
 
   private LocalDateTime timestamp;
 
-  private String robotId;
+  private int robotId;
 
-  private String salaId;
+  private int salaId;
 
   /**
    * Cria um registo de evento com os dados indicados.
@@ -27,19 +27,19 @@ public abstract class RegistoEvento {
    * @param salaId identificador da sala onde ocorreu o evento, que não pode ser nulo nem vazio
    * @throws IllegalArgumentException se algum dos dados obrigatórios for inválido
    */
-  public RegistoEvento(String id, LocalDateTime timestamp, String robotId, String salaId) {
+  public RegistoEvento(int id, LocalDateTime timestamp, int robotId, int salaId) {
 
-    if (id == null || id.trim().isEmpty()) {
-      throw new IllegalArgumentException("O ID do registo não pode ser nulo ou vazio!");
+    if (id <= 0) {
+      throw new IllegalArgumentException("O ID do registo deve ser positivo!");
     }
     if (timestamp == null) {
       throw new IllegalArgumentException("O timestamp não pode ser nulo!");
     }
-    if (robotId == null || robotId.trim().isEmpty()) {
-      throw new IllegalArgumentException("O ID do robô não pode ser nulo ou vazio!");
+    if (robotId == 0) {
+      throw new IllegalArgumentException("O ID do robô deve ser positivo!");
     }
-    if (salaId == null || salaId.trim().isEmpty()) {
-      throw new IllegalArgumentException("O ID da sala não pode ser nulo ou vazio!");
+    if (salaId == 0) {
+      throw new IllegalArgumentException("O ID da sala deve ser positivo!");
     }
 
     this.id = id;
@@ -58,13 +58,12 @@ public abstract class RegistoEvento {
 
   /**
    * Obtém o identificador deste registo.
+   *
    * @return identificador do registo
    */
-  public String getId() {
+  public int getId() {
     return id;
   }
-
-
 
   /**
    * Obtém a data e hora em que ocorreu o evento.
@@ -90,17 +89,15 @@ public abstract class RegistoEvento {
    * Obtém o identificador do robô associado ao evento.
    * @return identificador do robô
    */
-  public String getRobotId() {
+  public int getRobotId() {
     return robotId;
   }
-
-
 
   /**
    * Obtém o identificador da sala onde ocorreu o evento.
    * @return identificador da sala
    */
-  public String getSalaId() {
+  public int getSalaId() {
     return salaId;
   }
 
@@ -117,7 +114,7 @@ public abstract class RegistoEvento {
     if (this == o) return true;
     if (o == null || getClass() != o.getClass()) return false;
     RegistoEvento that = (RegistoEvento) o;
-    return Objects.equals(id, that.id);
+    return id == that.id;
   }
 
   /**

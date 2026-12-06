@@ -16,7 +16,6 @@ import java.util.List;
 public class BaseDadosGestao implements DBGestaoPesquisasI, DBGestaoEntidadesI {
   private final SeparateChainingHashST<Integer, Robo> robos = new SeparateChainingHashST<>();
   private final SeparateChainingHashST<Integer, Sala> salas = new SeparateChainingHashST<>();
-  private final SeparateChainingHashST<Integer, EstacaoManutencao> estacoes = new SeparateChainingHashST<>();
   private final SeparateChainingHashST<Integer, Artefacto> artefactos= new SeparateChainingHashST<>();
   private final SeparateChainingHashST<Integer, RegistoEvento> registos = new SeparateChainingHashST<>();
   private final SeparateChainingHashST<Integer, Robo> robosArquivados = new SeparateChainingHashST<>();
@@ -48,6 +47,9 @@ public class BaseDadosGestao implements DBGestaoPesquisasI, DBGestaoEntidadesI {
     this.verificarId(id);
     if (!salas.contains(id)) {return null;}
     Sala sala = salas.get(id);
+    if (!sala.getRobos().isEmpty()) {
+      throw new IllegalStateException("Não é possível remover uma sala que ainda contém robôs!");
+    }
     salas.delete(id);
     return sala;
   }
@@ -57,10 +59,19 @@ public class BaseDadosGestao implements DBGestaoPesquisasI, DBGestaoEntidadesI {
   @Override
   public boolean editarSala(int id, int nivelSeguranca, double indicePerigo){
     verificarId(id);
-
+    Sala sala = salas.get(id);
+    if (sala == null) {return false;}
+    sala.setNivelSeguranca(nivelSeguranca);
+    sala.setIndicePerigo(indicePerigo);
     return true;
   }
 
+
+  /**
+   * Lista todas as salas registadas na base de dados, incluindo estações de manutenção
+   * (uma vez que {@link EstacaoManutencao} estende {@link Sala}).
+   * @return lista com todas as salas presentes na base de dados
+   */
   @Override
   public List<Sala> listarSalas() {
     List <Sala> listaSalas = new ArrayList<>();
@@ -74,14 +85,17 @@ public class BaseDadosGestao implements DBGestaoPesquisasI, DBGestaoEntidadesI {
   @Override
   public boolean inserirEstacao(EstacaoManutencao estacaoManutencao){
     if (estacaoManutencao == null) throw new IllegalArgumentException("Estação nula");
-    if (estacoes.contains(estacaoManutencao.getId())) {return false;}
-    estacoes.put(estacaoManutencao.getId(), estacaoManutencao);
+    if (salas.contains(estacaoManutencao.getId())) {return false;}
+    salas.put(estacaoManutencao.getId(), estacaoManutencao);
     return true;
   }
   @Override
   public EstacaoManutencao obterEstacao(int id) {
     verificarId(id);
-    if (estacoes.contains(id)) {return estacoes.get(id);}
+    Sala s = salas.get(id);
+    if (s instanceof EstacaoManutencao) {
+      return (EstacaoManutencao) s;
+    }
     return null;
   }
 
@@ -89,10 +103,15 @@ public class BaseDadosGestao implements DBGestaoPesquisasI, DBGestaoEntidadesI {
   @Override
   public EstacaoManutencao removerEstacao(int id) {
     verificarId(id);
-    if (!estacoes.contains(id)) {return null;}
-    EstacaoManutencao estacaoManutencao = estacoes.get(id);
-    estacoes.delete(id);
-    return estacaoManutencao;
+    Sala s = salas.get(id);
+    if (!(s instanceof EstacaoManutencao)) {
+      return null;
+    }
+    if (!s.getRobos().isEmpty()) {
+      throw new IllegalStateException("Não é possível remover a estação de manutenção, pois existem robôs presentes.");
+    }
+    salas.delete(id);
+    return (EstacaoManutencao) s;
   }
 
 
@@ -193,33 +212,30 @@ public class BaseDadosGestao implements DBGestaoPesquisasI, DBGestaoEntidadesI {
   @Override
   public boolean editarEstacao(int id, String nome, TipoServico tipoServico){
     verificarId(id);
-    if (!estacoes.contains(id)) {return false;}
-
-    EstacaoManutencao estacaoManutencao = estacoes.get(id);
-
-    if (tipoServico == null) {
-      if (nome==null || nome.trim().isBlank()) {
-        throw new IllegalArgumentException("Nome nulo, Tipo Invalida ");
-      }
+    EstacaoManutencao estacaoManutencao = obterEstacao(id);
+    if (estacaoManutencao == null) {
+      return false;
+    }
+    boolean nomeVazio = (nome == null || nome.trim().isBlank());
+    if (nomeVazio && tipoServico == null) {
+      throw new IllegalArgumentException("Ambos os parâmetros são nulos ou inválidos");
+    }
+    if (!nomeVazio) {
       estacaoManutencao.setNome(nome);
-      estacoes.put(id, estacaoManutencao);
-      return true;
     }
-    if (nome==null || nome.trim().isBlank()){
+    if (tipoServico != null) {
       estacaoManutencao.setTipoServico(tipoServico);
-      estacoes.put(id, estacaoManutencao);
-      return true;
     }
-    estacaoManutencao.setNome(nome);
-    estacaoManutencao.setTipoServico(tipoServico);
-    estacoes.put(id, estacaoManutencao);
     return true;
   }
   @Override
   public List<EstacaoManutencao> listarEstacoes() {
     List<EstacaoManutencao> listaEstacoes = new ArrayList<>();
-    for (int id : estacoes.keys()) {
-      listaEstacoes.add(estacoes.get(id));
+    for (int id : salas.keys()) {
+      Sala s = salas.get(id);
+      if (s instanceof EstacaoManutencao) {
+        listaEstacoes.add((EstacaoManutencao) s);
+      }
     }
     return listaEstacoes;
   }
@@ -387,6 +403,54 @@ public class BaseDadosGestao implements DBGestaoPesquisasI, DBGestaoEntidadesI {
   public List<Artefacto> listarArtefactosArquivados() {
     List<Artefacto> lista = new ArrayList<>();
     for (int id: artefactosArquivados.keys()) lista.add(artefactosArquivados.get(id));
+    return lista;
+  }
+
+  // REGISTOS
+
+  @Override
+  public boolean inserirRegisto(RegistoEvento registo) {
+    if (registo == null) {
+      throw new IllegalArgumentException("O registo de evento não pode ser nulo!");
+    }
+    if (registos.contains(registo.getId())) {
+      return false;
+    }
+    registos.put(registo.getId(), registo);
+
+    Sala sala = salas.get(registo.getSalaId());
+    if (sala != null) {
+      sala.adicionarEvento(registo);
+    }
+    return true;
+  }
+
+  @Override
+  public RegistoEvento obterRegisto(int id) {
+    verificarId(id);
+    if (registos.contains(id)) {
+      return registos.get(id);
+    }
+    return null;
+  }
+
+  @Override
+  public RegistoEvento removerRegisto(int id) {
+    verificarId(id);
+    if (!registos.contains(id)) {
+      return null;
+    }
+    RegistoEvento registo = registos.get(id);
+    registos.delete(id);
+    return registo;
+  }
+
+  @Override
+  public List<RegistoEvento> listarRegistos() {
+    List<RegistoEvento> lista = new ArrayList<>();
+    for (int id : registos.keys()) {
+      lista.add(registos.get(id));
+    }
     return lista;
   }
 

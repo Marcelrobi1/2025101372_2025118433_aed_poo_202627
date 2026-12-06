@@ -40,12 +40,15 @@ public abstract class Robo extends Entidade {
    *                                  se Ja existe um Robo som esse id na sala
    */
   public Robo(int id, String nome, String modelo,int bateria, LocalDate versaoSistema, Sala sala) {
+
+    super(id, nome);
+
     if (bateria < 0 || bateria > 100) throw new IllegalArgumentException("bateria invalido");
     if (sala == null) throw new IllegalArgumentException("sala invalido");
     if (sala.getRobos().stream().anyMatch(r -> r.getId() == id)) {
       throw new IllegalArgumentException("Já existe um robô com esse id nesta sala");
     }
-    super(id, nome);
+
     this.modelo = modelo;
     this.estado = EstadoRobo.ATIVO;
     this.bateria = bateria;

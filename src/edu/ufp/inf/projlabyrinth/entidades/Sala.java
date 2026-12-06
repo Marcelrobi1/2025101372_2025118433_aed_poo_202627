@@ -152,8 +152,12 @@ public class Sala extends Entidade {
   /**
    * Altera o tipo de zona da sala.
    * @param tipoZona novo tipo de zona
+   * @throws IllegalArgumentException se o tipo de zona for nulo
    */
   public void setTipoZona(TipoZona tipoZona) {
+    if (tipoZona == null) {
+      throw new IllegalArgumentException("O tipo de Zona tem de ser definido!");
+    }
     this.tipoZona = tipoZona;
   }
 
@@ -168,8 +172,12 @@ public class Sala extends Entidade {
   /**
    * Altera o nível de segurança da sala.
    * @param nivelSeguranca novo nível de segurança
+   * @throws IllegalArgumentException se o nível de segurança for negativo
    */
   public void setNivelSeguranca(int nivelSeguranca) {
+    if (nivelSeguranca < 0) {
+      throw new IllegalArgumentException("O nível de segurança não pode ser negativo!");
+    }
     this.nivelSeguranca = nivelSeguranca;
   }
 
@@ -184,8 +192,12 @@ public class Sala extends Entidade {
   /**
    * Altera o índice de perigo da sala.
    * @param indicePerigo novo índice de perigo
+   * @throws IllegalArgumentException se o índice de perigo for negativo
    */
   public void setIndicePerigo(double indicePerigo) {
+    if (indicePerigo < 0.0) {
+      throw new IllegalArgumentException("O índice de perigo não pode ser negativo!");
+    }
     this.indicePerigo = indicePerigo;
   }
 
@@ -200,8 +212,12 @@ public class Sala extends Entidade {
   /**
    * Altera a data de deteção da sala.
    * @param dataDeteccao nova data de deteção
+   * @throws IllegalArgumentException se a data de deteção for nula
    */
   public void setDataDeteccao(LocalDate dataDeteccao) {
+    if (dataDeteccao == null) {
+      throw new IllegalArgumentException("A data de deteção não pode ser nula!");
+    }
     this.dataDeteccao = dataDeteccao;
   }
 
@@ -229,6 +245,7 @@ public class Sala extends Entidade {
     return new ArrayList<>(this.artefactos);
   }
 
+  //TOSTRING
 
   /**
    * Devolve uma representação textual da sala.
