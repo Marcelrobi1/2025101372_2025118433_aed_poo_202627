@@ -22,10 +22,11 @@ public class Ramo extends DirectedEdge {
      * @param tempo     tempo em percorrer de origem a destino
      */
     public Ramo(Labirinto labirinto, Sala origem, Sala destino, double distancia, double tempo) {
-        super(origem.getId(), destino.getId(), distancia);
         if (labirinto == null) throw new IllegalArgumentException("Labirinto não pode ser nulo");
-        if (!(distancia >= 0) || !(tempo >= 0))
-            throw new IllegalArgumentException("Pesos têm de ser números não negativos");
+        if (!(distancia >= 0) || !(tempo >= 0)) throw new IllegalArgumentException("Pesos têm de ser números não negativos");
+
+        super(origem.getId(), destino.getId(), distancia);
+
         this.labirinto = labirinto;
         pesos.put(TipoPeso.DISTANCIA, distancia);
         pesos.put(TipoPeso.TEMPO, tempo);

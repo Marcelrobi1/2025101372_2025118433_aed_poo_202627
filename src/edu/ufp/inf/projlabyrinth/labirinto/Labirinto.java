@@ -7,9 +7,11 @@ import edu.ufp.inf.projlabyrinth.entidades.Sala;
 /**
  * Clase Labirinto.
  */
-public class Labirinto {
+public class Labirinto<T extends Sala> {
+
+    private int idCount=0;
     private final EdgeWeightedDigraph ewd;
-    private final SeparateChainingHashST<Integer, Sala> mapSalas = new SeparateChainingHashST<>();
+    private final SeparateChainingHashST<Integer, T> mapSalas = new SeparateChainingHashST<>();
     private TipoPeso pesoSeleccionado = TipoPeso.DISTANCIA;
 
     /**
@@ -19,12 +21,16 @@ public class Labirinto {
      */
     public Labirinto(int numSalas) { this.ewd = new EdgeWeightedDigraph(numSalas); }
 
+    public int getIdCount() { return this.idCount; }
+    public void incrementIdCount() { this.idCount++; }
+
+
     /**
      * Adicionar sala.
      *
      * @param s Objeto Sala não pode ser nulo, o id da sala não pode estar fora do intervalo do grafo, não pode haver duas slas iguais dentro do mapa
      */
-    public void adicionarSala(Sala s) {
+    public void adicionarSala(T s) {
         if (s == null) throw new IllegalArgumentException("Sala null");
         if (s.getId() >= ewd.V()) throw new IllegalArgumentException("Id fora do intervalo do grafo");
         if (mapSalas.contains(s.getId())) throw new IllegalArgumentException("Id já existe");

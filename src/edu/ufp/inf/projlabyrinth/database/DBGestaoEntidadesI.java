@@ -106,6 +106,7 @@ public interface DBGestaoEntidadesI {
     //Salas
     boolean inserirSala(Sala sala);
     Sala removerSala(int id);
+    //public boolean editarSala(int id, Sala novaSala);
     boolean editarSala(int id, int nivelSeguranca, double indicePerigo);
     Sala obterSala(int id);
 

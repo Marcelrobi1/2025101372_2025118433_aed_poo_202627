@@ -14,12 +14,17 @@ import java.util.List;
  * The type Base dados gestao.
  */
 public class BaseDadosGestao implements DBGestaoPesquisasI, DBGestaoEntidadesI {
+
   private final SeparateChainingHashST<Integer, Robo> robos = new SeparateChainingHashST<>();
   private final SeparateChainingHashST<Integer, Sala> salas = new SeparateChainingHashST<>();
   private final SeparateChainingHashST<Integer, Artefacto> artefactos= new SeparateChainingHashST<>();
   private final SeparateChainingHashST<Integer, RegistoEvento> registos = new SeparateChainingHashST<>();
   private final SeparateChainingHashST<Integer, Robo> robosArquivados = new SeparateChainingHashST<>();
   private final SeparateChainingHashST<Integer, Artefacto> artefactosArquivados = new SeparateChainingHashST<>();
+
+  
+
+
 
   private void verificarId(int id) {
     if (id < 0) throw new IllegalArgumentException("O Id não poder ser negtivo");
@@ -57,8 +62,8 @@ public class BaseDadosGestao implements DBGestaoPesquisasI, DBGestaoEntidadesI {
 
   /**POR DEFINIR*/
   @Override
-  public boolean editarSala(int id, int nivelSeguranca, double indicePerigo){
-    verificarId(id);
+   public boolean editarSala(int id, int nivelSeguranca, double indicePerigo){
+      verificarId(id);
     Sala sala = salas.get(id);
     if (sala == null) {return false;}
     sala.setNivelSeguranca(nivelSeguranca);

@@ -24,7 +24,7 @@ public class TestRobos {
         RoboTransporte t = new RoboTransporte(3, "Transporte", "z1000", 80,
                 LocalDate.of(2026, 10, 1), s1, 10, 0);
         LocalDateTime data = LocalDate.of(2026, 11, 1).atStartOfDay();
-        CristalEnergetico cristal = new CristalEnergetico(1, "Cristal", 6, 3, 3, data, 5.8, 3);
+        CristalEnergetico cristal = new CristalEnergetico(1, "Cristal", 12, 3, 3, data, 5.8, 3);
         MaterialRadioativo radioativo = new MaterialRadioativo(2, "Material radioativo", 6, 3, 3, data, 5.8, 3);
         CristalEnergetico leve = new CristalEnergetico(3, "Cristal leve", 1, 3, 3, data, 1.0, 3);
 
