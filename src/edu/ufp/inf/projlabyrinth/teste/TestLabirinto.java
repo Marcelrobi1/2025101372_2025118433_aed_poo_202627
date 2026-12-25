@@ -45,8 +45,8 @@ public class TestLabirinto {
     }
 
     /** Constrói o grafo do exemplo: salas 0 e 2, estação 1. */
-    private static Labirinto criarLabirintoExemplo() {
-        Labirinto lab = new Labirinto(3);
+    private static Labirinto <Sala> criarLabirintoExemplo() {
+        Labirinto <Sala> lab = new Labirinto<>(3);
         Sala s0 = sala(0);
         Sala e1 = new EstacaoManutencao(1, "Estação", TipoZona.LABORATORIO, 3, 5.0, DATA, TipoServico.CARGA);
         Sala s2 = sala(2);
@@ -64,7 +64,7 @@ public class TestLabirinto {
     /** Testa o registo de salas: limites, duplicados, nulos e consulta por id. */
     public static void testesSalas() {
         titulo("Labirinto: registo de salas");
-        Labirinto lab = new Labirinto(3);
+        Labirinto <Sala> lab = new Labirinto <>(3);
         verificar("número de vértices", 3, lab.getEWD().V());
         verificar("começa sem ramos", 0, lab.getEWD().E());
         verificar("peso por omissão", TipoPeso.DISTANCIA, lab.getPesoSeleccionado());
@@ -90,7 +90,7 @@ public class TestLabirinto {
     /** Testa as validações de adicionarRamo: nenhuma tentativa falhada pode deixar um ramo no grafo. */
     public static void testesValidacaoRamos() {
         titulo("Labirinto: validações de adicionarRamo");
-        Labirinto lab = new Labirinto(3);
+        Labirinto <Sala> lab = new Labirinto<>(3);
         Sala s0 = sala(0);
         Sala s1 = sala(1);
         Sala naoRegistada = sala(2);
@@ -120,7 +120,7 @@ public class TestLabirinto {
     /** Testa a estrutura do grafo: número de ramos, adjacências e direção. */
     public static void testesEstrutura() {
         titulo("Labirinto: estrutura do grafo");
-        Labirinto lab = criarLabirintoExemplo();
+        Labirinto<Sala> lab = criarLabirintoExemplo();
         verificar("número de ramos", 3, lab.getEWD().E());
 
         int saidasDe0 = 0;
@@ -139,7 +139,7 @@ public class TestLabirinto {
     /** Testa o peso seleccionado: o mesmo grafo dá caminhos diferentes consoante o peso. */
     public static void testesPesos() {
         titulo("Labirinto: Dijkstra com DISTANCIA e TEMPO");
-        Labirinto lab = criarLabirintoExemplo();
+        Labirinto<Sala> lab = criarLabirintoExemplo();
 
         // Peso DISTANCIA (por omissão)
         DijkstraSP porDistancia = new DijkstraSP(lab.getEWD(), 0);
@@ -170,10 +170,41 @@ public class TestLabirinto {
         verificar("peso não mudou após o erro", TipoPeso.DISTANCIA, lab.getPesoSeleccionado());
     }
 
+    /** Testa ENERGIA e PERIGO: cada peso escolhe um caminho diferente no mesmo grafo. */
+    public static void testesQuatroPesos() {
+        titulo("Labirinto: Dijkstra com ENERGIA e PERIGO");
+        Labirinto<Sala> lab = new Labirinto<>(3);
+        Sala s0 = sala(0);
+        Sala s1 = sala(1);
+        Sala s2 = sala(2);
+        lab.adicionarSala(s0);
+        lab.adicionarSala(s1);
+        lab.adicionarSala(s2);
+        //                       dist tempo energia perigo
+        lab.adicionarRamo(s0, s1, 1.0, 4.0, 3.0, 9.0);
+        lab.adicionarRamo(s1, s2, 2.0, 4.0, 3.0, 9.0);
+        lab.adicionarRamo(s0, s2, 5.0, 1.0, 10.0, 1.0);
+
+        lab.setPesoSeleccionado(TipoPeso.ENERGIA);
+        DijkstraSP porEnergia = new DijkstraSP(lab.getEWD(), 0);
+        verificarDouble("ENERGIA: distTo(2)", 6.0, porEnergia.distTo(2));
+        verificar("ENERGIA: caminho 0 -> 2", "0->1, 1->2", caminho(porEnergia, 2));
+
+        lab.setPesoSeleccionado(TipoPeso.PERIGO);
+        DijkstraSP porPerigo = new DijkstraSP(lab.getEWD(), 0);
+        verificarDouble("PERIGO: distTo(2)", 1.0, porPerigo.distTo(2));
+        verificar("PERIGO: caminho 0 -> 2", "0->2", caminho(porPerigo, 2));
+
+        verificarExcecao("energia negativa", IllegalArgumentException.class,
+                () -> lab.adicionarRamo(s0, s1, 1, 1, -1, 0));
+        verificarExcecao("perigo NaN", IllegalArgumentException.class,
+                () -> lab.adicionarRamo(s0, s1, 1, 1, 0, Double.NaN));
+    }
+
     /** Testa o Ramo isolado: getters, weight() e toString. */
     public static void testesRamo() {
         titulo("Ramo");
-        Labirinto lab = new Labirinto(2);
+        Labirinto<Sala> lab = new Labirinto<>(2);
         Sala a = sala(0);
         Sala b = sala(1);
         lab.adicionarSala(a);
@@ -198,6 +229,7 @@ public class TestLabirinto {
         testesValidacaoRamos();
         testesEstrutura();
         testesPesos();
+        testesQuatroPesos();
         testesRamo();
         resumo("Teste de Labirinto");
     }
