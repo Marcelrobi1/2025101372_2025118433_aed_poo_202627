@@ -107,21 +107,21 @@ public class RegistoManutencao extends RegistoEvento {
      * Cria um registo de manutenção com a data e hora atuais.
      * @param id identificador do registo
      * @param timestamp data e hora da manutenção
-     * @param estacaoId identificador da estação, que não pode ser nulo nem vazio
+     * @param estacaoId identificador da estação, que não pode ser negativo
      * @param bateriaAntes nível de bateria anterior à manutenção, entre 0 e 100
      * @param bateriaDepois nível de bateria posterior à manutenção, entre 0 e 100
      * @param reparado indica se o robô foi reparado
      * @param robotId identificador do robô atendido
      * @param salaId identificador da sala onde ocorreu a manutenção
-     * @throws IllegalArgumentException se o identificador da estação for nulo ou vazio,
+     * @throws IllegalArgumentException se o identificador da estação for negativo,
      *                                  ou se algum nível de bateria estiver fora do intervalo de 0 a 100
      */
     public RegistoManutencao(int id, LocalDateTime timestamp, int robotId, int salaId, int estacaoId, double bateriaAntes, double bateriaDepois, boolean reparado) {
 
         super(id, timestamp, robotId, salaId);
 
-        if (estacaoId <= 0) {
-            throw new IllegalArgumentException("O ID da estação deve ser positivo!");
+        if (estacaoId < 0) {
+            throw new IllegalArgumentException("O ID da estação não pode ser negativo!");
         }
         if (bateriaAntes < 0.0 || bateriaAntes > 100.0) {
             throw new IllegalArgumentException("O valor da bateria antes da manutenção deve estar entre 0 e 100!");

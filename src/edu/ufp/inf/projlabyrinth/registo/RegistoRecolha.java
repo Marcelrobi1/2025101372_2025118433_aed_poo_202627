@@ -17,20 +17,21 @@ public class RegistoRecolha extends RegistoEvento {
   /**
    * Cria um registo de recolha com a data e hora atuais.
    * @param id identificador do registo
-   * @param artefactoId identificador do artefacto recolhido, que não pode ser nulo nem vazio
+   * @param timestamp data e hora da recolha
+   * @param artefactoId identificador do artefacto recolhido, que não pode ser negativo
    * @param pesoRecolhido peso do artefacto, que não pode ser negativo
    * @param valorCientifico valor científico do artefacto, que não pode ser negativo
    * @param robotId identificador do robô que efetuou a recolha
    * @param salaId identificador da sala onde ocorreu a recolha
-   * @throws IllegalArgumentException se o identificador do artefacto for nulo ou vazio,
+   * @throws IllegalArgumentException se o identificador do artefacto for negativo,
    *                                  ou se o peso ou valor científico forem negativos
    */
   public RegistoRecolha(int id, LocalDateTime timestamp, int robotId, int salaId, int artefactoId, double pesoRecolhido, double valorCientifico) {
 
     super(id, timestamp, robotId, salaId);
 
-    if (artefactoId <= 0) {
-      throw new IllegalArgumentException("O ID do artefacto deve ser positivo!");
+    if (artefactoId < 0) {
+      throw new IllegalArgumentException("O ID do artefacto não pode ser negativo!");
     }
     if (pesoRecolhido < 0.0) {
       throw new IllegalArgumentException("O peso recolhido não pode ser negativo!");

@@ -60,7 +60,15 @@ public class BaseDadosGestao implements DBGestaoPesquisasI, DBGestaoEntidadesI {
   }
 
 
-  /**POR DEFINIR*/
+  /**
+   * Atualiza o nível de segurança e o índice de perigo de uma sala existente.
+   *
+   * @param id             identificador da sala a editar (não pode ser negativo)
+   * @param nivelSeguranca novo nível de segurança da sala
+   * @param indicePerigo   novo índice de perigo da sala
+   * @return {@code true} se a sala existir e for atualizada; {@code false} se não existir
+   * @throws IllegalArgumentException se o id for negativo ou os valores de segurança/perigo forem inválidos
+   */
   @Override
    public boolean editarSala(int id, int nivelSeguranca, double indicePerigo){
       verificarId(id);
