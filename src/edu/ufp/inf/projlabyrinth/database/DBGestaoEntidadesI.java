@@ -38,6 +38,18 @@ public interface DBGestaoEntidadesI {
     boolean editarRobo(int id, String nome, String modelo);
 
     /**
+     * Atulizar bateria
+     *
+     * @param id do Robo
+     * @param valor Valor novo da bateria
+     * @return true se mudou; false se o robô não existe
+     * @throws IllegalArgumentException se o id for negativo ou a bateria inválida
+     * */
+
+    public boolean atualizarBateria(int id, double valor);
+
+
+    /**
      * Obter robo.
      *
      * @param id o id do robo a obter
@@ -51,6 +63,9 @@ public interface DBGestaoEntidadesI {
      * @return Lista de robos
      */
     List<Robo> listarRobos();
+
+
+
     /**
      * Listar Robos Arquivados
      * @return Lista de robos arquivados*/

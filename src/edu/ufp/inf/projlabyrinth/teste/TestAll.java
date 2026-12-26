@@ -8,6 +8,10 @@ public class TestAll {
             TestLabirinto.main(args);
             TestBaseDados.main(args);
             TestRegisto.testRegisto();
+            TestIndiceRB.main(args);
+            TestPesquisas.main(args);
+
+
     }
 
 }
