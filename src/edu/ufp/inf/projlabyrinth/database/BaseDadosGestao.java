@@ -123,12 +123,19 @@ public class BaseDadosGestao implements DBGestaoPesquisasI, DBGestaoEntidadesI {
 
   @Override
   public List<Robo> pesquisarRobos(String tipo, double bateriaMin, double bateriaMax) {
-    return List.of();
+    List<Robo> resultado = new ArrayList<>();
+    for (Robo r : robosPorBateria.intervalo(bateriaMin, bateriaMax)) {
+      if (tipo == null || tipo.isBlank() || r.getClass().getSimpleName().equalsIgnoreCase(tipo)) {
+        resultado.add(r);
+      }
+    }
+    return resultado;
   }
 
   @Override
   public List<Robo> pesquisarRobosPorVersao(LocalDate de, LocalDate ate) {
-    return List.of();
+    if (de == null || ate == null) throw new IllegalArgumentException("As datas não podem ser nulas");
+    return robosPorVersao.intervalo(de.toEpochDay(), ate.toEpochDay());
   }
 
   @Override
@@ -245,6 +252,20 @@ public class BaseDadosGestao implements DBGestaoPesquisasI, DBGestaoEntidadesI {
     return listaEstacoes;
   }
 
+
+  /** Coloca o robô em todos os índices de robôs. @param robo robô a indexar */
+  private void indexarRobo(Robo robo) {
+    robosPorBateria.adicionar(robo.getBateria(), robo);
+    robosPorVersao.adicionar(robo.getVersaoSistema().toEpochDay(), robo);
+  }
+
+  /** Tira o robô de todos os índices de robôs. @param robo robô a desindexar */
+  private void desindexarRobo(Robo robo) {
+    robosPorBateria.remover(robo);
+    robosPorVersao.remover(robo);
+  }
+
+
   /**Metodo para inserir robo
    * @param robo não pode ser negativo
    * @throws IllegalArgumentException se o robo for nulo
@@ -256,8 +277,29 @@ public class BaseDadosGestao implements DBGestaoPesquisasI, DBGestaoEntidadesI {
     if (robo == null) throw new IllegalArgumentException("Robo nulo");
     if (robos.contains(robo.getId())) return false;
     robos.put(robo.getId(), robo);
+    indexarRobo(robo);
     return true;
   }
+
+  /**
+   * Muda a bateria de um robô e mantém o índice de bateria correto.
+   * A bateria deve mudar sempre por aqui; se mudar diretamente no robô, o índice fica desatualizado.
+   * @param id    id do robô
+   * @param valor nova bateria (0 a 100)
+   * @return true se mudou; false se o robô não existe
+   * @throws IllegalArgumentException se o id for negativo ou a bateria inválida
+   */
+  @Override
+  public boolean atualizarBateria(int id, double valor) {
+    verificarId(id);
+    Robo robo = robos.get(id);
+    if (robo == null) return false;
+    robo.setBateria(valor);                  // valida primeiro: se falhar, o índice não muda
+    robosPorBateria.adicionar(valor, robo);  // adicionar muda o robô de chave
+    return true;
+  }
+
+
   /**Metodo para obter o Robo
    *@param id não pode ser negativo
    *@throws IllegalArgumentException se o id for negativo
@@ -279,6 +321,7 @@ public class BaseDadosGestao implements DBGestaoPesquisasI, DBGestaoEntidadesI {
     if (!robos.contains(id)) return null;
     Robo robo = robos.get(id);
     robos.delete(id);
+    desindexarRobo(robo);
     robo.getSala().removerRobo(robo);
     robosArquivados.put(id, robo);
     return robo;
@@ -410,6 +453,13 @@ public class BaseDadosGestao implements DBGestaoPesquisasI, DBGestaoEntidadesI {
     for (int id: artefactosArquivados.keys()) lista.add(artefactosArquivados.get(id));
     return lista;
   }
+
+  // Índices secundários (R3): as entidades ficam nas ST; os índices só guardam referências ordenadas
+  private final IndiceRB<Double, Robo> robosPorBateria = new IndiceRB<>();
+
+  // LocalDate não serve de chave do RedBlackBST (é Comparable<ChronoLocalDate>, não Comparable<LocalDate>),
+  // por isso a data entra como número de dias desde 1970 (toEpochDay), que mantém a mesma ordem
+  private final IndiceRB<Long, Robo> robosPorVersao = new IndiceRB<>();
 
   // REGISTOS
 
