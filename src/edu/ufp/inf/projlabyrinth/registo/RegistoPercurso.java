@@ -15,18 +15,20 @@ public class RegistoPercurso extends RegistoEvento {
     /**
      * Cria um registo de percurso com a data e hora atuais.
      * @param id identificador do registo
-     * @param salaOrigemId identificador da sala de origem, que não pode ser nulo nem vazio
-     * @param salaDestinoId identificador da sala de destino, que não pode ser nulo nem vazio
+     * @param timestamp data e hora do percurso
+     * @param salaOrigemId identificador da sala de origem, que não pode ser negativo
+     * @param salaDestinoId identificador da sala de destino, que não pode ser negativo
      * @param robotId identificador do robô que efetuou o percurso
-     * @throws IllegalArgumentException se algum identificador obrigatório for nulo ou vazio
+     * @throws IllegalArgumentException se algum identificador obrigatório for negativo
      */
     public RegistoPercurso(int id, LocalDateTime timestamp, int robotId, int salaOrigemId, int salaDestinoId) {
         super(id, timestamp, robotId, salaDestinoId);
 
-        if (salaOrigemId <= 0) {
-            throw new IllegalArgumentException("O ID da sala de origem deve ser positivo!");
+        if (salaOrigemId < 0) {
+            throw new IllegalArgumentException("O ID da sala de origem não pode ser negativo!");
         }
         this.salaOrigemId = salaOrigemId;
+        this.salaDestinoId = salaDestinoId;
     }
 
 

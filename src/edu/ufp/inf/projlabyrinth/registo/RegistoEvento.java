@@ -21,25 +21,25 @@ public abstract class RegistoEvento {
 
   /**
    * Cria um registo de evento com os dados indicados.
-   * @param id identificador do registo, que não pode ser nulo nem vazio
+   * @param id identificador do registo, que não pode ser negativo
    * @param timestamp data e hora do evento, que não podem ser nulas
-   * @param robotId identificador do robô associado, que não pode ser nulo nem vazio
-   * @param salaId identificador da sala onde ocorreu o evento, que não pode ser nulo nem vazio
+   * @param robotId identificador do robô associado, que não pode ser negativo
+   * @param salaId identificador da sala onde ocorreu o evento, que não pode ser negativo
    * @throws IllegalArgumentException se algum dos dados obrigatórios for inválido
    */
   public RegistoEvento(int id, LocalDateTime timestamp, int robotId, int salaId) {
 
-    if (id <= 0) {
-      throw new IllegalArgumentException("O ID do registo deve ser positivo!");
+    if (id < 0) {
+      throw new IllegalArgumentException("O ID do registo não pode ser negativo!");
     }
     if (timestamp == null) {
       throw new IllegalArgumentException("O timestamp não pode ser nulo!");
     }
-    if (robotId == 0) {
-      throw new IllegalArgumentException("O ID do robô deve ser positivo!");
+    if (robotId < 0) {
+      throw new IllegalArgumentException("O ID do robô não pode ser negativo!");
     }
-    if (salaId == 0) {
-      throw new IllegalArgumentException("O ID da sala deve ser positivo!");
+    if (salaId < 0) {
+      throw new IllegalArgumentException("O ID da sala não pode ser negativo!");
     }
 
     this.id = id;
